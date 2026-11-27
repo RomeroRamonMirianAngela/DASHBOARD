@@ -750,7 +750,7 @@ function fig4(el, rd) {
 /* ================================================================ FIGURA 5 */
 function fig5(el, rd) {
   const d = D.f5, n = d.vars.length;
-  const W0 = el.clientWidth, lw = W0 < 520 ? 104 : 140;
+  const W0 = Math.max(300, el.clientWidth), lw = W0 < 520 ? 104 : 140;
   const side = Math.min(W0 - lw - 8, 640);
   const c = mk(el, { H: side + (W0 < 520 ? 100 : 120), m: { t: 8, r: 8, b: W0 < 520 ? 92 : 112, l: lw }, label: 'Matriz de correlaciones de Pearson' });
   const cs = side / n, wide = cs > 54;
@@ -830,7 +830,7 @@ function fig6(el, rd) {
 
 /* ================================================================ FIGURA 7 */
 function fig7(el, rd) {
-  const d = D.f7, W0 = el.clientWidth, short = W0 < 640;
+  const d = D.f7, W0 = Math.max(300, el.clientWidth), short = W0 < 640;
   const labels = short ? ['ln Depósitos', 'ln Adeudados', 'ln Deuda subord.', 'ln Patrimonio', 'TIPMN 12m', 'TIPMEX 12m'] : d.vars;
   const c = mk(el, { H: d.vars.length * (short ? 64 : 74) + 46, m: { t: 10, r: 16, b: 36, l: short ? 108 : 210 }, label: 'Coeficientes e intervalos de confianza al 95 % de los tres modelos' });
   const x = d3.scaleLinear().domain([-1.35, 1.42]).range([0, c.w]);
