@@ -1,65 +1,28 @@
-# Cómo publicar el sitio en GitHub Pages
+# Sitio publicado
 
-El sitio ya funciona en tu computadora: abre `index.html` con doble clic. Si no hay internet, usa las copias locales de las librerías que están en `assets/vendor/`.
+**Dirección:** <https://romeroramonmirianangela.github.io/DASHBOARD/>
+**Repositorio:** <https://github.com/RomeroRamonMirianAngela/DASHBOARD>
 
-Para compartirlo con un link (por ejemplo `https://TU-USUARIO.github.io/finanzas-u2/`), sigue estos pasos una sola vez.
+También puedes abrir `index.html` con doble clic en esta carpeta. Si no hay internet, el sitio usa las copias locales de las librerías que están en `assets/vendor/`.
 
-## 1. Crea el repositorio en GitHub
+## Cómo está armado
 
-1. Entra a <https://github.com/new>.
-2. Nombre: `finanzas-u2` (o el que prefieras). Visibilidad: **Public**.
-3. No marques "Add a README". Crea el repositorio.
-
-## 2. Aparta el repositorio interno de la carpeta de códigos
-
-La carpeta `BASE DE DATOS Y CÓDIGOS_…_U2` ya es un repositorio de Git propio (tiene su carpeta oculta `.git`). Si la dejas así, GitHub subirá esa carpeta vacía. Renómbrala temporalmente (no se borra nada):
-
-```powershell
-Rename-Item -LiteralPath "C:\Users\Lenovo\Documents\FINAL FINANZAS\ROMERO RAMÓN MIRIAN ANGELA UNIDAD II\BASE DE DATOS Y CÓDIGOS_ROMERO RAMON MIRIAN ANGELA_U2\.git" -NewName ".git_respaldo"
-```
-
-`.git_respaldo` ya está en el `.gitignore`, así que no se sube. Para devolverlo a como estaba, cambia `.git_respaldo` por `.git` con el mismo comando.
-
-## 3. Sube los archivos
-
-Abre PowerShell y ejecuta, uno por uno (cambia `TU-USUARIO` por tu usuario de GitHub):
-
-```powershell
-cd "C:\Users\Lenovo\Documents\FINAL FINANZAS"
-```
-
-```powershell
-git init -b main
-```
-
-```powershell
-git add .
-```
-
-```powershell
-git commit -m "Sitio de la Unidad II de Finanzas I"
-```
-
-```powershell
-git remote add origin https://github.com/TU-USUARIO/finanzas-u2.git
-```
-
-```powershell
-git push -u origin main
-```
-
-Se suben unos 130 MB (sin el `.venv`). Puede tardar unos minutos.
-
-## 4. Activa GitHub Pages
-
-1. En el repositorio, ve a **Settings → Pages**.
-2. En "Build and deployment", elige **Deploy from a branch**, rama `main`, carpeta `/ (root)`, y pulsa **Save**.
-3. En uno o dos minutos aparece el link del sitio en esa misma página.
+- Esta carpeta (`FINAL FINANZAS`) es el original y aquí haces tus cambios.
+- `C:\Users\Lenovo\Documents\DASHBOARD-publicar` es una copia que sí está conectada al repo DASHBOARD. No incluye el `.venv` ni el `.git` de tu repo de códigos, así que ese repo sigue funcionando igual que antes.
+- Tu repo de códigos ignora `datos_crudos/`, `datos_procesados/`, `salidas/` y `log_ejecucion.txt`, pero en el sitio sí se publican para que todos los enlaces funcionen.
 
 ## Si cambias algo después
 
+Ejecuta este comando en PowerShell. Copia los cambios a `DASHBOARD-publicar`, los sube y GitHub actualiza el sitio en 1-2 minutos:
+
 ```powershell
-cd "C:\Users\Lenovo\Documents\FINAL FINANZAS"; git add .; git commit -m "Actualización"; git push
+& "C:\Users\Lenovo\Documents\FINAL FINANZAS\publicar.ps1"
+```
+
+Necesita tener la sesión de GitHub abierta. Si algún día te pide iniciar sesión de nuevo:
+
+```powershell
+& 'C:\Program Files\GitHub CLI\gh.exe' auth login --hostname github.com --git-protocol https --web
 ```
 
 ## Qué hay en `assets/`
@@ -71,9 +34,11 @@ cd "C:\Users\Lenovo\Documents\FINAL FINANZAS"; git add .; git commit -m "Actuali
 | `vendor/` | Copias locales de Tailwind, GSAP, D3 y highlight.js para cuando no hay internet |
 | `generar/` | Los dos scripts que crean `data.js` y las miniaturas |
 
+`.nojekyll` y `.gitattributes` hacen que GitHub publique los archivos tal cual (incluidos los que empiezan con punto). No los borres.
+
 ## Si cambias los datos o agregas PDF
 
-Vuelve a generar `data.js` con el entorno de tu proyecto (usa las mismas funciones de `04_analisis.py` y no escribe nada en `salidas/` ni en el log):
+Vuelve a generar `data.js` con el entorno de tu proyecto. Usa las mismas funciones de `04_analisis.py` y no escribe nada en `salidas/` ni en el log:
 
 ```powershell
 & "C:\Users\Lenovo\Documents\FINAL FINANZAS\ROMERO RAMÓN MIRIAN ANGELA UNIDAD II\BASE DE DATOS Y CÓDIGOS_ROMERO RAMON MIRIAN ANGELA_U2\.venv\Scripts\python.exe" "C:\Users\Lenovo\Documents\FINAL FINANZAS\assets\generar\export_data.py" "C:\Users\Lenovo\Documents\FINAL FINANZAS"
@@ -85,4 +50,4 @@ Las miniaturas necesitan la librería PyMuPDF (`pip install pymupdf`):
 python "C:\Users\Lenovo\Documents\FINAL FINANZAS\assets\generar\thumbs.py" "C:\Users\Lenovo\Documents\FINAL FINANZAS"
 ```
 
-Después sube `?v=2` a `?v=3` en las dos líneas de `index.html` que cargan `assets/data.js` y `assets/thumbs.js`, para que los navegadores no muestren la versión vieja.
+Después sube `?v=2` a `?v=3` en las dos líneas de `index.html` que cargan `assets/data.js` y `assets/thumbs.js`, para que los navegadores no muestren la versión vieja, y ejecuta `publicar.ps1`.

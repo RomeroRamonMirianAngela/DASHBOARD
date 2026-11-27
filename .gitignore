@@ -3,7 +3,7 @@
 __pycache__/
 *.pyc
 
-# Respaldo del repositorio interno de la carpeta de códigos (ver PUBLICAR_EN_GITHUB.md)
+# Por si alguna vez se renombra el repositorio interno de la carpeta de códigos
 .git_respaldo/
 
 # Archivos del sistema
