@@ -1,0 +1,11 @@
+# Entorno de Python (pesa ~450 MB y no hace falta para ver el sitio)
+.venv/
+__pycache__/
+*.pyc
+
+# Respaldo del repositorio interno de la carpeta de códigos (ver PUBLICAR_EN_GITHUB.md)
+.git_respaldo/
+
+# Archivos del sistema
+desktop.ini
+Thumbs.db

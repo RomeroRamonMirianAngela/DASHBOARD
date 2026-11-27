@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El precio del dinero ajeno · Mirian Romero</title>
+<meta name="description" content="Estructura de financiamiento, costo de fondeo y rentabilidad de la banca peruana, 2017-2025. Finanzas I · Unidad II · UNCP.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  // Activa las animaciones solo si el usuario no pidio movimiento reducido
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
+</script>
+<!-- Tailwind CSS vía CDN, con copia local si no hay internet -->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>window.tailwind || document.write('<script src="assets/vendor/tailwind.js"><\/script>')</script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          marino: '#183247', turquesa: '#168C90', oro: '#C99538', acero: '#6B8192', rojo: '#A7484B',
+          ink: '#1d1d1f', paper: '#f5f5f7', night: '#000000', panel: '#0b0f14'
+        },
+        fontFamily: {
+          display: ['"Barlow Condensed"', 'Impact', 'Arial Narrow', 'sans-serif'],
+          sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif']
+        },
+        maxWidth: { page: '1240px' }
+      }
+    }
+  }
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" onerror="this.onerror=null;this.href='assets/vendor/github-dark.min.css'">
+<style>
+  :root {
+    --night: #000; --panel: #0b0f14; --panel-2: #11161d; --line-d: rgba(255,255,255,.09);
+    --ink-d: #f5f5f7; --muted-d: #a1a1a6;
+    --paper: #f5f5f7; --white: #fff; --ink-l: #1d1d1f; --muted-l: #6e6e73; --line-l: #d2d2d7;
+    --marino: #183247; --teal: #168C90; --teal-b: #2EC4C0; --oro: #C99538; --oro-b: #E5B04E; --rojo: #A7484B; --rojo-b: #EF6F6C;
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  main, footer { overflow-x: hidden; overflow-x: clip; }
+  section[id] { scroll-margin-top: 52px; }
+  body { background: var(--night); color: var(--ink-d); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  ::selection { background: var(--teal-b); color: #00110f; }
+  a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  :focus-visible { outline: 3px solid var(--teal-b); outline-offset: 3px; border-radius: 6px; }
+
+  .skip { position: absolute; left: 16px; top: -60px; z-index: 100; background: #fff; color: #000; padding: 10px 16px; border-radius: 10px; font-weight: 600; }
+  .skip:focus { top: 12px; }
+
+  /* Tipografía */
+  .display { font-family: "Barlow Condensed", Impact, "Arial Narrow", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: .9; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .lead { font-size: clamp(18px, 2.1vw, 24px); line-height: 1.45; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  .balance { text-wrap: balance; }
+
+  /* Secciones */
+  .sec-dark { background: var(--night); color: var(--ink-d); }
+  .sec-panel { background: var(--panel); color: var(--ink-d); }
+  .sec-light { background: var(--paper); color: var(--ink-l); }
+  .sec-white { background: var(--white); color: var(--ink-l); }
+  .muted-d { color: var(--muted-d); }
+  .muted-l { color: var(--muted-l); }
+
+  /* Navegación */
+  .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; height: 52px; background: rgba(0,0,0,.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--line-d); }
+  .nav a.lnk { font-size: 13px; color: #d2d2d7; padding: 8px 10px; border-radius: 8px; transition: color .2s, background .2s; }
+  .nav a.lnk:hover { color: #fff; }
+  .nav a.lnk.on { color: #fff; background: rgba(255,255,255,.1); }
+  .progress { position: fixed; top: 52px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--teal-b), var(--oro-b)); transform-origin: 0 50%; transform: scaleX(0); z-index: 51; }
+  .menu { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.94); backdrop-filter: blur(16px); display: none; }
+  .menu.open { display: block; }
+  .menu a { display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 800; text-transform: uppercase; font-size: 40px; line-height: 1.15; color: #fff; padding: 6px 0; }
+
+  /* Botones (estilo de las referencias) */
+  .btn { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px; font-weight: 700; font-size: 15px; letter-spacing: .02em; border: 1.5px solid currentColor; transition: background .25s var(--ease), color .25s var(--ease), transform .2s; cursor: pointer; }
+  .btn svg { transition: transform .25s var(--ease); }
+  .btn:hover svg { transform: translateX(4px); }
+  .btn:active { transform: scale(.98); }
+  .btn-solid-d { background: #fff; color: #000; border-color: #fff; }
+  .btn-solid-d:hover { background: transparent; color: #fff; }
+  .btn-line-d { color: #fff; }
+  .btn-line-d:hover { background: #fff; color: #000; }
+  .btn-line-l { color: #000; }
+  .btn-line-l:hover { background: #000; color: #fff; }
+  .link-cta { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: 14px; border-bottom: 2px solid currentColor; padding: 6px 0 4px; }
+  .link-cta:hover { opacity: .7; }
+
+  /* Hero */
+  .hero { position: relative; min-height: 100dvh; overflow: hidden; display: flex; align-items: center; }
+  .hero-bg { position: absolute; inset: 0; pointer-events: none; }
+  .hero-glow { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(80px); opacity: .35; }
+  .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
+  .hero h1 .w > span { display: inline-block; }
+  .anim .hero h1 .w > span, .anim .hero .fade { opacity: 0; }
+  .floater { position: absolute; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); background: #111; }
+  .floater img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .scroll-cue { width: 26px; height: 42px; border: 2px solid rgba(255,255,255,.4); border-radius: 14px; position: relative; }
+  .scroll-cue::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff; animation: cue 1.8s var(--ease) infinite; }
+  @keyframes cue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .scroll-cue::after { animation: none; } }
+
+  /* Círculos de navegación */
+  .orb { display: flex; flex-direction: column; align-items: center; gap: 14px; cursor: pointer; text-align: center; }
+  .orb-ring { display: block; flex: none; position: relative; width: var(--s, 150px); height: var(--s, 150px); border-radius: 50%; padding: 4px; background: conic-gradient(from var(--a, 0deg), var(--teal-b), var(--oro-b), #ffffff00 40%, #ffffff00 60%, var(--teal-b)); transition: transform .45s var(--ease); }
+  .orb-in { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #111; border: 4px solid var(--white); position: relative; }
+  .orb-in img, .orb-in .art { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); }
+  .orb:hover .orb-ring, .orb:focus-visible .orb-ring { transform: translateY(-6px) scale(1.04); }
+  .orb-label { font-family: "Barlow Condensed", sans-serif; font-weight: 800; text-transform: uppercase; font-size: 19px; letter-spacing: .03em; color: var(--ink-l); }
+  .orb-sub { font-size: 13px; color: var(--muted-l); margin-top: -10px; }
+  .code-art { background: #0b0f14; color: #9fb3c3; font: 600 7px/1.35 ui-monospace, Consolas, monospace; padding: 22px 16px; white-space: pre; text-align: left; }
+  .code-art .k { color: #ff7b72; } .code-art .s { color: #a5d6ff; } .code-art .f { color: #d2a8ff; } .code-art .c { color: #6e7b88; }
+
+  /* Tarjetas y paneles */
+  .card-d { background: var(--panel); border: 1px solid var(--line-d); border-radius: 22px; }
+  .card-l { background: var(--white); border: 1px solid #e5e5ea; border-radius: 22px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; }
+  .kpi-n { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: clamp(48px, 7vw, 92px); line-height: .9; letter-spacing: -.01em; }
+
+  /* Figuras */
+  .fig-sec { position: relative; overflow: hidden; }
+  .fig-num { position: absolute; font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: clamp(160px, 26vw, 380px); line-height: .8; color: rgba(255,255,255,.035); pointer-events: none; user-select: none; }
+  .chart-card { background: linear-gradient(180deg, #0d1218, #090c10); border: 1px solid var(--line-d); border-radius: 26px; padding: 18px 16px 14px; box-shadow: 0 40px 120px rgba(0,0,0,.55); }
+  @media (min-width: 768px) { .chart-card { padding: 26px 26px 18px; } }
+  .chart { width: 100%; position: relative; }
+  .chart svg { display: block; overflow: visible; }
+  .chart text { font-family: Inter, -apple-system, "Segoe UI", sans-serif; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted-d); margin-top: 12px; }
+  .legend i { display: inline-block; width: 16px; height: 4px; border-radius: 2px; margin-right: 7px; vertical-align: middle; }
+  .legend i.sq { height: 12px; width: 12px; border-radius: 3px; }
+  .legend i.dot { height: 10px; width: 10px; border-radius: 50%; }
+  .readout { min-height: 44px; margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--line-d); font-size: 14px; color: #e5e5ea; display: flex; align-items: center; gap: 10px; }
+  .readout .live { width: 8px; height: 8px; border-radius: 50%; background: var(--teal-b); box-shadow: 0 0 0 0 rgba(46,196,192,.6); animation: live 1.8s infinite; flex: none; }
+  @keyframes live { 0% { box-shadow: 0 0 0 0 rgba(46,196,192,.55); } 70% { box-shadow: 0 0 0 10px rgba(46,196,192,0); } 100% { box-shadow: 0 0 0 0 rgba(46,196,192,0); } }
+  @media (prefers-reduced-motion: reduce) { .readout .live { animation: none; } }
+  .step { transition: opacity .5s var(--ease), color .5s; opacity: .35; }
+  .step.on { opacity: 1; }
+  .fig-links a { font-size: 13px; font-weight: 600; color: #d2d2d7; border: 1px solid var(--line-d); border-radius: 999px; padding: 8px 14px; display: inline-flex; gap: 6px; align-items: center; min-height: 36px; }
+  .fig-links a:hover { color: #fff; border-color: rgba(255,255,255,.35); }
+  .copy-btn { font-size: 13px; font-weight: 600; color: #d2d2d7; border: 1px solid var(--line-d); border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer; background: transparent; }
+  .copy-btn:hover { color: #fff; border-color: rgba(255,255,255,.35); }
+
+  /* Pestañas estilo "Selecciones / Clubes" */
+  .tab { min-height: 44px; padding: 0 18px; border: 1.5px solid #000; font-weight: 600; font-size: 15px; background: transparent; color: #000; cursor: pointer; transition: background .2s, color .2s; }
+  .tab[aria-selected="true"] { background: #000; color: #fff; }
+  .tab-d { border-color: rgba(255,255,255,.9); color: #fff; }
+  .tab-d[aria-selected="true"] { background: #fff; color: #000; }
+  .tabs-row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .tabs-row::-webkit-scrollbar { display: none; }
+
+  /* Producto */
+  .shot { position: relative; overflow: hidden; background: #e8e8ed; aspect-ratio: 4 / 3; }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .slides img { opacity: 0; transition: opacity 1.2s var(--ease); }
+  .slides img.on { opacity: 1; }
+  .pcard { display: block; background: #fff; transition: transform .35s var(--ease), box-shadow .35s var(--ease); border-radius: 4px; overflow: hidden; }
+  .pcard:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(0,0,0,.14); }
+  .pcard .thumb { aspect-ratio: 3 / 4; background: #ececf0; overflow: hidden; }
+  .pcard .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s var(--ease); }
+  .pcard:hover .thumb img { transform: scale(1.05); }
+  .pcard.wide .thumb { aspect-ratio: 16 / 10; }
+  .tag { position: absolute; left: 14px; bottom: 14px; background: #fff; color: #000; font-size: 14px; font-weight: 600; padding: 6px 10px; }
+
+  /* Código */
+  .pipe-line { position: absolute; left: 27px; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--teal-b), var(--oro-b)); transform-origin: top; }
+  .code-box { max-height: 560px; overflow: auto; border-radius: 16px; border: 1px solid var(--line-d); background: #0d1117; }
+  .code-box pre { margin: 0; font-size: 12.5px; line-height: 1.6; }
+  .code-box code.hljs { padding: 18px 20px; background: transparent; }
+
+  /* Datos */
+  .mgrid { display: grid; grid-template-columns: 52px repeat(12, minmax(0, 1fr)); gap: 4px; font-size: 11px; }
+  .mgrid a { display: flex; align-items: center; justify-content: center; min-height: 30px; border-radius: 6px; background: #fff; border: 1px solid #e5e5ea; color: var(--ink-l); font-weight: 600; transition: background .2s, color .2s; }
+  .mgrid a:hover { background: var(--marino); color: #fff; }
+  .mgrid .yr { display: flex; align-items: center; font-weight: 700; color: var(--muted-l); }
+  .row-file { display: flex; align-items: center; gap: 14px; padding: 14px 4px; border-bottom: 1px solid #e5e5ea; }
+  .row-file:hover .nm { text-decoration: underline; }
+  .ext { flex: none; width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; letter-spacing: .04em; color: #fff; }
+
+  /* Tablas */
+  .tbl-wrap { overflow-x: auto; border-radius: 18px; border: 1px solid #e5e5ea; background: #fff; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .tbl th { text-align: left; font-weight: 700; padding: 12px 14px; background: var(--marino); color: #fff; white-space: nowrap; position: sticky; top: 0; }
+  .tbl td { padding: 10px 14px; border-top: 1px solid #f0f0f3; vertical-align: top; }
+  .tbl td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tbl tr:hover td { background: #f7fafb; }
+
+  .anim .rv { will-change: transform, opacity; }
+  img { max-width: 100%; }
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Saltar al contenido</a>
+
+<!-- ============ NAVEGACIÓN ============ -->
+<header class="nav">
+  <div class="max-w-page mx-auto h-full px-4 md:px-6 flex items-center justify-between gap-4">
+    <a href="#inicio" class="flex items-center gap-2 font-display font-extrabold uppercase tracking-wide text-[19px] text-white" aria-label="Ir al inicio">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 9 11l4 4 8-8" fill="none" stroke="#2EC4C0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="7" r="2.2" fill="#E5B04E"/></svg>
+      Dinero ajeno
+    </a>
+    <nav aria-label="Secciones" class="hidden lg:flex items-center gap-1">
+      <a class="lnk" href="#hallazgos">Hallazgos</a>
+      <a class="lnk" href="#figuras">Figuras</a>
+      <a class="lnk" href="#tablas">Tablas</a>
+      <a class="lnk" href="#producto">Producto</a>
+      <a class="lnk" href="#desarrollo">Desarrollo</a>
+      <a class="lnk" href="#codigo">Código</a>
+      <a class="lnk" href="#datos">Datos</a>
+      <a class="lnk" href="#sobre">Sobre el trabajo</a>
+    </nav>
+    <button id="menuBtn" class="lg:hidden inline-flex items-center gap-2 text-sm font-semibold text-white min-h-[44px] px-3" aria-expanded="false" aria-controls="menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Menú
+    </button>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"></div>
+<div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Menú de secciones">
+  <div class="px-6 pt-5 flex justify-end">
+    <button id="menuClose" class="text-white min-h-[44px] px-3 inline-flex items-center gap-2 font-semibold" aria-label="Cerrar menú">
+      Cerrar <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="px-8 pt-4" aria-label="Secciones (móvil)">
+    <a href="#hallazgos">Hallazgos</a><a href="#figuras">Figuras</a><a href="#tablas">Tablas</a><a href="#producto">Producto</a>
+    <a href="#desarrollo">Desarrollo</a><a href="#codigo">Código</a><a href="#datos">Datos</a><a href="#sobre">Sobre el trabajo</a>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section id="inicio" class="hero sec-dark" aria-label="Portada">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-glow" style="background:#168C90;left:-25vmax;top:-30vmax" data-speed="0.6"></div>
+    <div class="hero-glow" style="background:#C99538;right:-30vmax;bottom:-40vmax;opacity:.18" data-speed="0.3"></div>
+    <div id="heroLines" class="absolute inset-0" data-speed="0.25"></div>
+    <div class="floater hidden lg:block" style="width:clamp(170px,14vw,230px);aspect-ratio:900/505;left:2.5%;top:11%" data-speed="1.4" data-float><img alt="" id="fl1"></div>
+    <div class="floater hidden lg:block" style="width:clamp(130px,10vw,170px);aspect-ratio:900/636;right:3%;top:10%" data-speed="2.2" data-float><img alt="" id="fl2"></div>
+    <div class="floater hidden md:block" style="width:clamp(110px,10vw,170px);aspect-ratio:700/990;right:3.5%;bottom:7%" data-speed="1.8" data-float><img alt="" id="fl3"></div>
+    <div class="floater hidden lg:block" style="width:clamp(170px,14vw,230px);aspect-ratio:2842/1575;left:3%;bottom:9%" data-speed="1.1" data-float><img alt="" id="fl4"></div>
+  </div>
+  <div class="relative z-10 max-w-page mx-auto px-4 md:px-6 pt-28 pb-24 w-full text-center">
+    <p class="eyebrow text-[#2EC4C0] fade">Finanzas I · Unidad II · Tema N.º 60</p>
+    <h1 class="display mt-5 text-[clamp(54px,9.4vw,138px)] text-white balance">
+      <span class="w"><span>El</span></span> <span class="w"><span>precio</span></span> <span class="w"><span>del</span></span><br class="hidden sm:block">
+      <span class="w"><span>dinero</span></span> <span class="w"><span style="background:linear-gradient(90deg,#2EC4C0,#E5B04E);-webkit-background-clip:text;background-clip:text;color:transparent">ajeno</span></span>
+    </h1>
+    <p class="lead muted-d max-w-[760px] mx-auto mt-7 fade balance">Estructura de financiamiento, costo de fondeo y rentabilidad de la banca peruana, 2017-2025.</p>
+    <p class="mt-4 text-[15px] text-white/80 fade">Mirian Angela Romero Ramón · Universidad Nacional del Centro del Perú</p>
+    <div class="mt-10 flex flex-col sm:flex-row gap-3 justify-center fade">
+      <a href="#hallazgos" class="btn btn-solid-d justify-center">Ver hallazgos <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      <a href="#explora" class="btn btn-line-d justify-center">Explorar el trabajo <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    </div>
+    <div class="mt-16 flex justify-center fade" aria-hidden="true"><div class="scroll-cue"></div></div>
+  </div>
+</section>
+
+<!-- ============ CÍRCULOS ============ -->
+<section id="explora" class="sec-white py-20 md:py-28" aria-labelledby="explora-t">
+  <div class="max-w-page mx-auto px-4 md:px-6">
+    <h2 id="explora-t" class="display text-[clamp(40px,6vw,72px)] rv rv-l">¿Qué quieres explorar?</h2>
+    <p class="muted-l text-lg mt-3 max-w-[640px] rv rv-l">Toca un círculo para ir directo a cada parte del trabajo: lo que encontré, las figuras en movimiento y todas las carpetas.</p>
+    <div id="orbs" class="mt-12 flex flex-wrap justify-center gap-x-5 gap-y-10 md:gap-x-7 xl:gap-x-8"></div>
+  </div>
+</section>
+
+<!-- ============ HALLAZGOS ============ -->
+<section id="hallazgos" class="sec-dark pt-24 md:pt-36 pb-10" aria-labelledby="hall-t">
+  <div class="max-w-page mx-auto px-4 md:px-6">
+    <p class="eyebrow text-[#E5B04E] rv rv-up">Hallazgo principal</p>
+    <h2 id="hall-t" class="mt-5 font-semibold tracking-tight text-[clamp(32px,5.2vw,68px)] leading-[1.08] balance">
+      <span class="sw">Por</span> <span class="sw">cada</span> <span class="sw">punto</span> <span class="sw">que</span> <span class="sw">sube</span> <span class="sw">la</span> <span class="sw">tasa</span> <span class="sw">pasiva,</span> <span class="sw">el</span> <span class="sw">costo</span> <span class="sw">de</span> <span class="sw">fondeo</span> <span class="sw">de</span> <span class="sw">los</span> <span class="sw">bancos</span> <span class="sw">sube</span> <span class="sw text-[#2EC4C0]">0.74</span> <span class="sw text-[#2EC4C0]">puntos.</span> <span class="sw muted-d">La</span> <span class="sw muted-d">mezcla</span> <span class="sw muted-d">del</span> <span class="sw muted-d">pasivo</span> <span class="sw muted-d">pesa</span> <span class="sw muted-d">poco.</span>
+    </h2>
+    <div id="kpis" class="mt-16 md:mt-24 grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+  </div>
+  <div class="max-w-page mx-auto px-4 md:px-6 mt-24 md:mt-32">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <div>
+        <p class="eyebrow text-[#2EC4C0] rv rv-l">Seis hipótesis, una respuesta</p>
+        <h3 class="display text-[clamp(40px,6vw,76px)] mt-4 rv rv-l">Qué se aceptó<br>y qué no</h3>
+      </div>
+      <p class="muted-d max-w-[420px] text-[17px] leading-relaxed rv rv-r">Modelo principal: panel anual en primeras diferencias, 124 observaciones de 16 bancos, errores agrupados por banco. Los coeficientes son asociaciones, no efectos causales.</p>
+    </div>
+    <div id="hipos" class="mt-12 grid md:grid-cols-2 gap-4"></div>
+  </div>
+</section>
+
+<!-- ============ FIGURAS ============ -->
+<section id="figuras" class="sec-dark pt-24 md:pt-36" aria-labelledby="fig-t">
+  <div class="max-w-page mx-auto px-4 md:px-6 text-center">
+    <p class="eyebrow text-[#2EC4C0] rv rv-up">Las 9 figuras del artículo</p>
+    <h2 id="fig-t" class="display text-[clamp(56px,10vw,150px)] mt-4 rv rv-up">En movimiento.</h2>
+    <p class="lead muted-d max-w-[720px] mx-auto mt-6 rv rv-up balance">Cada figura está redibujada en vivo con los datos de <span class="text-white">datos_procesados</span> y los modelos de <span class="text-white">04_analisis.py</span>. Se dibujan al bajar y siguen corriendo despacio, como un video.</p>
+  </div>
+  <div id="figList"></div>
+</section>
+
+<!-- ============ TABLAS ============ -->
+<section id="tablas" class="sec-light py-24 md:py-32" aria-labelledby="tab-t">
+  <div class="max-w-page mx-auto px-4 md:px-6">
+    <p class="eyebrow text-turquesa rv rv-l">Figuras y tablas · salidas/</p>
+    <h2 id="tab-t" class="display text-[clamp(44px,7vw,92px)] mt-3 rv rv-l">Las 10 tablas</h2>
+    <p class="muted-l text-lg mt-3 max-w-[680px] rv rv-l">Exactamente los valores que publica el script 04 en <code class="text-[15px]">salidas/</code>. Elige una tabla; también puedes abrir el CSV o el archivo LaTeX.</p>
+    <div id="tblTabs" class="tabs-row mt-10" role="tablist" aria-label="Tablas"></div>
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <h3 id="tblTitle" class="text-xl md:text-2xl font-semibold"></h3>
+      <div id="tblLinks" class="flex gap-2"></div>
+    </div>
+    <div id="tblBox" class="tbl-wrap mt-4" role="tabpanel"></div>
+    <h3 class="text-xl md:text-2xl font-semibold mt-16">Las 9 figuras originales</h3>
+    <p class="muted-l mt-2">Las imágenes PNG y PDF tal como salen del script, en alta resolución.</p>
+    <div id="figOriginals" class="mt-6 grid grid-cols-2 md:grid-cols-3 gap-4"></div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTO ============ -->
+<section id="producto" class="sec-dark py-24 md:py-32" aria-labelledby="pro-t">
+  <div class="max-w-page mx-auto px-4 md:px-6">
+    <p class="eyebrow text-[#E5B04E] rv rv-l">Carpeta Producto</p>
+    <h2 id="pro-t" class="display text-[clamp(48px,8vw,110px)] mt-3 rv rv-l">Lo que entregué</h2>
+    <p class="lead muted-d max-w-[680px] mt-4 rv rv-l">El artículo final, la presentación y el póster, más 20 pósters de lecturas, 20 traducciones y 20 artículos de revisión. Toca cualquiera para abrir el PDF.</p>
+    <div id="proMain" class="mt-14 grid md:grid-cols-3 gap-4"></div>
+    <div class="mt-24">
+      <h3 class="display text-[clamp(36px,5vw,64px)] rv rv-l">Encuentra tu lectura</h3>
+      <div id="proTabs" class="tabs-row mt-6" role="tablist" aria-label="Colecciones de Producto"></div>
+      <div id="proGrid" class="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4" role="tabpanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESARROLLO ============ -->
+<section id="desarrollo" class="sec-white py-24 md:py-32" aria-labelledby="des-t">
+  <div class="max-w-page mx-auto px-4 md:px-6">
+    <p class="eyebrow text-turquesa rv rv-l">Carpeta Desarrollo</p>
+    <h2 id="des-t" class="display text-[clamp(48px,8vw,110px)] mt-3 rv rv-l">Detrás de cada PDF</h2>
+    <p class="lead muted-l max-w-[700px] mt-4 rv rv-l">Todo se compuso en <strong class="text-ink">Typst</strong>: cada ZIP trae el archivo fuente <code>.typ</code>, las figuras y los logos. Aquí ves qué hay adentro sin descomprimir nada.</p>
+    <div id="desMain" class="mt-14 grid lg:grid-cols-3 gap-4"></div>
+    <h3 class="text-2xl font-semibold mt-20 rv rv-l">Plantillas de los 20 pósters</h3>
+    <p class="muted-l mt-2 rv rv-l">Un ZIP por póster, con su <code>main.typ</code>, su archivo de contenido y el QR al artículo.</p>
+    <div id="desTpl" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+  </div>
+</section>
+
+<!-- ============ CÓDIGO ============ -->
+<section id="codigo" class="sec-dark py-24 md:py-32" aria-labelledby="cod-t">
+  <div class="max-w-page mx-auto px-4 md:px-6">
+    <p class="eyebrow text-[#2EC4C0] rv rv-l">Base de datos y códigos</p>
+    <h2 id="cod-t" class="display text-[clamp(48px,8vw,110px)] mt-3 rv rv-l">Cuatro scripts.<br><span class="text-[#2EC4C0]">Cero datos inventados.</span></h2>
+    <div class="mt-14 grid lg:grid-cols-[1fr_1.35fr] gap-10 lg:gap-14">
+      <div class="relative pl-16 min-w-0" id="pipe">
+        <div class="pipe-line" aria-hidden="true"></div>
+      </div>
+      <div class="min-w-0">
+        <div id="codeTabs" class="tabs-row" role="tablist" aria-label="Archivos de código"></div>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm muted-d">
+          <span id="codeMeta"></span>
+          <span class="fig-links flex gap-2"><button id="codeCopy" class="copy-btn" type="button">Copiar</button><span id="codeOpen"></span></span>
+        </div>
+        <div class="code-box mt-3" role="tabpanel" tabindex="0" aria-label="Contenido del archivo"><pre><code id="codeView" class="language-python"></code></pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATOS ============ -->
+<section id="datos" class="sec-light py-24 md:py-32" aria-labelledby="dat-t">
+  <div class="max-w-page mx-auto px-4 md:px-6">
+    <p class="eyebrow text-turquesa rv rv-l">Datos crudos y procesados</p>
+    <h2 id="dat-t" class="display text-[clamp(48px,8vw,110px)] mt-3 rv rv-l">De la fuente<br>al panel</h2>
+    <div id="datKpi" class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    <h3 class="text-2xl font-semibold mt-20 rv rv-l">Vía 1 · API del BCRP</h3>
+    <div id="datBcrp" class="mt-6 grid md:grid-cols-2 gap-3"></div>
+    <h3 class="text-2xl font-semibold mt-16 rv rv-l">Vía 2 · Scraping de la SBS</h3>
+    <p class="muted-l mt-2 rv rv-l">Siete reportes mensuales de banca múltiple, de 2016 a 2025. Abre un reporte para ver cada archivo por mes.</p>
+    <div id="datSbs" class="mt-6 grid gap-3"></div>
+    <div class="mt-16 grid lg:grid-cols-2 gap-10">
+      <div>
+        <h3 class="text-2xl font-semibold rv rv-l">datos_procesados</h3>
+        <div id="datProc" class="mt-4"></div>
+      </div>
+      <div>
+        <h3 class="text-2xl font-semibold rv rv-r">Documentación</h3>
+        <div id="datDocs" class="mt-4"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOBRE ============ -->
+<section id="sobre" class="sec-dark py-24 md:py-32" aria-labelledby="sob-t">
+  <div class="max-w-page mx-auto px-4 md:px-6 grid lg:grid-cols-2 gap-12 lg:gap-20">
+    <div>
+      <p class="eyebrow text-[#E5B04E] rv rv-l">Sobre el trabajo</p>
+      <h2 id="sob-t" class="display text-[clamp(48px,7vw,96px)] mt-3 rv rv-l">Mirian Angela<br>Romero Ramón</h2>
+      <dl class="mt-10 grid grid-cols-[auto_1fr] gap-x-6 gap-y-4 text-[16px] rv rv-l">
+        <dt class="muted-d">Curso</dt><dd>Finanzas I (055D) · Unidad II · Tema N.º 60</dd>
+        <dt class="muted-d">Universidad</dt><dd>Universidad Nacional del Centro del Perú · Facultad de Economía</dd>
+        <dt class="muted-d">Docente</dt><dd>Dr. Ciro Iván Machacuay Meza</dd>
+        <dt class="muted-d">Periodo</dt><dd>2026-II · datos de enero 2017 a diciembre 2025</dd>
+        <dt class="muted-d">Código</dt><dd class="tnum">2024200523C</dd>
+      </dl>
+      <a class="btn btn-line-d mt-10" target="_blank" rel="noopener" href="https://github.com/RomeroRamonMirianAngela/BASE-DE-DATOS-Y-CODIGOS_ROMERO-RAMON-MIRIAN-ANGELA_U2">Repositorio en GitHub <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    </div>
+    <div class="space-y-4">
+      <div class="card-d p-7 rv rv-r"><p class="eyebrow text-[#2EC4C0]">La pregunta</p><p class="mt-3 text-[17px] leading-relaxed text-white/90">¿Cambia el costo de fondeo de un banco cuando cambian los montos de sus fuentes de financiamiento (depósitos, adeudados, deuda subordinada y patrimonio efectivo), una vez que se toma en cuenta la tasa pasiva del mercado? ¿Y cómo se relaciona ese costo con el ROE?</p></div>
+      <div class="card-d p-7 rv rv-r"><p class="eyebrow text-[#2EC4C0]">El método</p><p class="mt-3 text-[17px] leading-relaxed text-white/90">Panel banco-mes de la banca múltiple con datos públicos de la SBS y el BCRP. Modelo principal anual en primeras diferencias; comparado con efectos fijos mensuales (Driscoll-Kraay) y anuales. Pruebas F, Breusch-Pagan, Mundlak, Wooldridge, VIF, AR(1), CD de Pesaran y Jarque-Bera.</p></div>
+      <div class="card-d p-7 rv rv-r"><p class="eyebrow text-[#E5B04E]">Para leer con cuidado</p><ul class="mt-3 text-[16px] leading-relaxed text-white/85 list-disc pl-5 space-y-1"><li>El costo de fondeo es contable (gastos de 12 meses entre saldos promedio), no un precio de mercado ni el WACC.</li><li>El patrimonio efectivo es capital regulatorio, no patrimonio contable.</li><li>No se imputan datos: lo que la fuente no reporta queda vacío.</li></ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bg-black border-t border-white/10 py-12">
+  <div class="max-w-page mx-auto px-4 md:px-6 flex flex-col md:flex-row gap-4 justify-between text-sm muted-d">
+    <p>El precio del dinero ajeno · Mirian Angela Romero Ramón · UNCP, 2026</p>
+    <p>Datos públicos de la SBS y del BCRP (BCRPData).</p>
+  </div>
+</footer>
+
+<noscript><div style="position:fixed;bottom:16px;left:16px;right:16px;background:#fff;color:#000;padding:14px;border-radius:12px;z-index:99">Activa JavaScript para ver las figuras animadas.</div></noscript>
+
+<!-- Datos generados desde la carpeta del trabajo -->
+<script src="assets/data.js?v=2"></script>
+<script src="assets/thumbs.js?v=2"></script>
+<!-- GSAP + ScrollTrigger + D3 + highlight.js vía CDN, con copia local de respaldo -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>window.gsap || document.write('<script src="assets/vendor/gsap.min.js"><\/script>')</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>window.ScrollTrigger || document.write('<script src="assets/vendor/ScrollTrigger.min.js"><\/script>')</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>window.d3 || document.write('<script src="assets/vendor/d3.min.js"><\/script>')</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>window.hljs || document.write('<script src="assets/vendor/highlight.min.js"><\/script>')</script>
+<script>window.hljs && !hljs.getLanguage('python') && document.write('<script src="assets/vendor/python.min.js"><\/script>')</script>
+
+<script>
+(() => {
+'use strict';
+const D = window.DATA, T = window.THUMBS || { pdf: {}, titulos: {}, extra: { beamer: [], articulo: [] } };
+if (!D) { document.getElementById('main').insertAdjacentHTML('afterbegin', '<p style="padding:90px 20px;color:#fff">Falta assets/data.js</p>'); return; }
+const HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
+if (!HAS_GSAP) document.documentElement.classList.remove('anim');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches || !HAS_GSAP;
+if (HAS_GSAP) gsap.registerPlugin(ScrollTrigger);
+
+/* ---------------------------------------------------------------- utilidades */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const enc = rel => rel.split('/').map(encodeURIComponent).join('/');
+const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const ym = s => { const [y, m] = s.split('-').map(Number); return new Date(y, m - 1, 1); };
+const ymTxt = s => { const [y, m] = s.split('-').map(Number); return `${MES[m - 1]}-${y}`; };
+const fmt = (v, d = 2) => v == null ? '–' : Number(v).toFixed(d);
+const kb = b => b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+const num = s => { const m = String(s).match(/(?:POSTER|ARTICULO|REVISI[OÓ]N)\s*(\d+)/i) || String(s).match(/(\d+)(?!.*\d)/); return m ? +m[1] : 0; };
+const arrow = '<svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+const ext = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+// Carpetas, detectadas desde el manifiesto (respeta tildes y espacios exactos)
+const FILES = D.archivos.map(([p, s]) => ({ p, s, parts: p.split('/') }));
+const UNI = FILES[0].parts[0];
+const top = pref => { const f = FILES.find(f => f.parts[1].startsWith(pref)); return f ? f.parts.slice(0, 2).join('/') : ''; };
+const BASE = top('BASE'), DES = top('DESARROLLO'), PRO = top('PRODUCTO');
+const under = dir => FILES.filter(f => f.p.startsWith(dir + '/'));
+const direct = dir => FILES.filter(f => f.p.startsWith(dir + '/') && f.parts.length === dir.split('/').length + 1);
+const SAL = BASE + '/salidas';
+const figPath = n => FILES.find(f => f.p.startsWith(SAL + '/figura' + n + '_') && f.p.endsWith('.png'))?.p;
+const figPdf = n => FILES.find(f => f.p.startsWith(SAL + '/figura' + n + '_') && f.p.endsWith('.pdf'))?.p;
+const thumb = rel => T.pdf[rel] || '';
+
+/* ---------------------------------------------------------------- paleta para fondo oscuro */
+const P = {
+  main: '#F2F5F8', teal: '#2EC4C0', gold: '#E5B04E', steel: '#8EA2B2', red: '#EF6F6C', dep: '#4F7FA6',
+  band: 'rgba(120,180,205,.20)', grid: 'rgba(255,255,255,.07)', axis: 'rgba(255,255,255,.18)', text: '#9aa5b1', bg: '#0b0f14'
+};
+
+/* ---------------------------------------------------------------- helpers de gráficos */
+let uid = 0;
+function mk(el, o = {}) {
+  const m = Object.assign({ t: 20, r: 18, b: 34, l: 46 }, o.m || {});
+  el.innerHTML = '';
+  const W = Math.max(300, el.clientWidth);
+  const H = o.H || Math.round(Math.max(o.min || 260, Math.min(o.max || 560, W * (o.ratio || .56))));
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('height', H)
+    .attr('role', 'img').attr('aria-label', o.label || '');
+  const g = svg.append('g').attr('transform', `translate(${m.l},${m.t})`);
+  return { svg, g, W, H, m, w: W - m.l - m.r, h: H - m.t - m.b };
+}
+function axis(sel, ax, grid) {
+  sel.call(ax);
+  sel.select('.domain').attr('stroke', grid ? 'none' : P.axis);
+  sel.selectAll('.tick line').attr('stroke', grid ? P.grid : P.axis);
+  sel.selectAll('.tick text').attr('fill', P.text).style('font-size', '11.5px');
+  return sel;
+}
+function clip(g, w, h) {
+  const id = 'c' + (uid++);
+  const r = g.append('clipPath').attr('id', id).append('rect').attr('x', -6).attr('y', -30).attr('width', 0).attr('height', h + 60);
+  return { url: `url(#${id})`, node: r.node(), full: w + 12 };
+}
+function clipBox(g, x, y, w, h) {
+  const id = 'b' + (uid++);
+  g.append('clipPath').attr('id', id).append('rect').attr('x', x).attr('y', y).attr('width', w).attr('height', h);
+  return `url(#${id})`;
+}
+function badge(g, x, y, lines, anchor = 'start') {
+  const t = g.append('text').attr('x', x).attr('y', y).attr('text-anchor', anchor).attr('fill', '#e5e5ea').style('font-size', '12px').style('font-weight', 600);
+  lines.forEach((l, i) => t.append('tspan').attr('x', x).attr('dy', i ? 16 : 0).text(l));
+  return t;
+}
+const stars = p => p < .01 ? '***' : p < .05 ? '**' : p < .1 ? '*' : '';
+function setRead(el, html) { if (el) el.innerHTML = '<span class="live" aria-hidden="true"></span><span>' + html + '</span>'; }
+function lerpAt(arr, f) { const i = Math.max(0, Math.min(arr.length - 1, Math.floor(f))); const j = Math.min(arr.length - 1, i + 1); const t = f - i; return arr[i] == null ? arr[j] : arr[j] == null ? arr[i] : arr[i] + (arr[j] - arr[i]) * t; }
+
+// Un "escenario": intro al entrar en pantalla + bucle lento que se pausa fuera de pantalla
+function stage(el, intro, loop) {
+  if (RM) { intro && intro.progress(1); loop && loop.progress(0).pause(); return; }
+  let done = false;
+  if (intro) {
+    intro.eventCallback('onComplete', () => { done = true; if (loop && visible) loop.play(); });
+    ScrollTrigger.create({ trigger: el, start: 'top 82%', once: true, onEnter: () => intro.play() });
+  } else done = true;
+  let visible = false;
+  if (loop) ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top',
+    onToggle: s => { visible = s.isActive; if (!done) return; visible ? loop.play() : loop.pause(); } });
+}
+
+/* ================================================================ FIGURA 1 */
+function fig1a(el, rd) {
+  const d = D.f1, n = d.fechas.length;
+  const c = mk(el, { ratio: .62, min: 280, max: 470, m: { t: 14, r: 12, b: 30, l: 40 }, label: 'Composición del fondeo del sistema bancario, mes a mes' });
+  const x = d3.scaleTime().domain([ym(d.fechas[0]), ym(d.fechas[n - 1])]).range([0, c.w]);
+  const y = d3.scaleLinear().domain([70, 100]).range([c.h, 0]);
+  axis(c.g.append('g'), d3.axisLeft(y).ticks(6).tickSize(-c.w).tickFormat(v => v + ' %'), true);
+  axis(c.g.append('g').attr('transform', `translate(0,${c.h})`), d3.axisBottom(x).ticks(c.w < 420 ? 5 : 9).tickFormat(d3.timeFormat('%Y')));
+  const rows = d.fechas.map((f, i) => ({ t: ym(f), dep: d.dep[i], ade: d.ade[i], sub: d.sub[i] }));
+  const st = d3.stack().keys(['dep', 'ade', 'sub'])(rows);
+  const ar = d3.area().x(p => x(p.data.t)).y0(p => y(Math.max(70, p[0]))).y1(p => y(p[1])).curve(d3.curveMonotoneX);
+  const cl = clip(c.g, c.w, c.h);
+  c.g.append('g').attr('clip-path', cl.url).selectAll('path').data(st).join('path').attr('d', ar).attr('fill', (s, i) => [P.dep, P.teal, P.gold][i]).attr('opacity', .92);
+  const ph = c.g.append('g').style('opacity', 0);
+  ph.append('line').attr('y1', 0).attr('y2', c.h).attr('stroke', '#fff').attr('stroke-width', 1.2).attr('stroke-dasharray', '3 3');
+  const dot = ph.append('circle').attr('r', 5).attr('fill', '#fff');
+  const intro = gsap.timeline({ paused: true }).to(cl.node, { attr: { width: cl.full }, duration: 2.6, ease: 'power2.inOut' }).to(ph.node(), { opacity: 1, duration: .4 });
+  const st8 = { i: 0 };
+  const upd = () => {
+    const i = Math.round(st8.i), r = rows[i];
+    ph.attr('transform', `translate(${x(r.t)},0)`); dot.attr('cy', y(r.dep));
+    setRead(rd, `<b>${ymTxt(d.fechas[i])}</b> · Depósitos <b class="tnum">${fmt(r.dep, 1)} %</b> · Adeudados <b class="tnum">${fmt(r.ade, 1)} %</b> · Deuda sub. <b class="tnum">${fmt(r.sub, 1)} %</b>`);
+  };
+  upd();
+  const loop = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 1 }).to(st8, { i: n - 1, duration: 22, ease: 'none', onUpdate: upd });
+  stage(el, intro, loop);
+}
+function fig1b(el, rd) {
+  const B = D.f1.bancos;
+  const c = mk(el, { H: B.length * 24 + 42, m: { t: 6, r: 12, b: 30, l: 108 }, label: 'Composición promedio del fondeo de cada banco' });
+  const x = d3.scaleLinear().domain([0, 100]).range([0, c.w]);
+  const y = d3.scaleBand().domain(B.map(b => b.b)).range([0, c.h]).padding(.26);
+  axis(c.g.append('g').attr('transform', `translate(0,${c.h})`), d3.axisBottom(x).ticks(5).tickFormat(v => v + ' %'));
+  c.g.append('g').selectAll('text').data(B).join('text').attr('x', -8).attr('y', b => y(b.b) + y.bandwidth() / 2).attr('dy', '.35em').attr('text-anchor', 'end')
+    .attr('fill', '#c7ced6').style('font-size', '11px').text(b => b.b.replace(/_/g, ' '));
+  const hl = c.g.append('rect').attr('x', -104).attr('y', 0).attr('width', c.w + 108).attr('height', y.step()).attr('rx', 6).attr('fill', 'rgba(255,255,255,.06)').style('opacity', 0);
+  const rows = c.g.append('g').selectAll('g').data(B).join('g').attr('transform', b => `translate(0,${y(b.b)})`);
+  const segs = [];
+  rows.each(function (b) {
+    const g = d3.select(this); let acc = 0;
+    [['dep', P.dep], ['ade', P.teal], ['sub', P.gold]].forEach(([k, col]) => {
+      const r = g.append('rect').attr('x', x(acc)).attr('y', 0).attr('height', y.bandwidth()).attr('width', x(b[k] || 0)).attr('fill', col);
+      segs.push(r.node()); acc += b[k] || 0;
+    });
+    g.append('text').attr('x', x(b.dep) - 6).attr('y', y.bandwidth() / 2).attr('dy', '.35em').attr('text-anchor', 'end').attr('fill', '#fff').style('font-size', '10.5px').style('font-weight', 600).text(Math.round(b.dep));
+  });
+  const intro = gsap.timeline({ paused: true }).from(rows.nodes(), { scaleX: 0, transformOrigin: '0% 50%', duration: 1.2, ease: 'power3.out', stagger: .05 });
+  const loop = gsap.timeline({ paused: true, repeat: -1 });
+  loop.set(hl.node(), { opacity: 1 });
+  B.forEach(b => loop.to(hl.node(), { attr: { y: y(b.b) - (y.step() - y.bandwidth()) / 2 }, duration: .45, ease: 'power2.inOut' })
+    .call(() => setRead(rd, `<b>${esc(b.b.replace(/_/g, ' '))}</b> · Depósitos <b class="tnum">${fmt(b.dep, 1)} %</b> · Adeudados <b class="tnum">${fmt(b.ade, 1)} %</b> · Deuda sub. <b class="tnum">${fmt(b.sub, 1)} %</b>`))
+    .to({}, { duration: 1.1 }));
+  setRead(rd, 'Bancos ordenados por la participación de los depósitos en su fondeo (promedio 2017-2025).');
+  stage(el, intro, loop);
+}
+
+/* ================================================================ FIGURA 2 (fijada con scroll en escritorio) */
+function fig2(el, rd, sec) {
+  const d = D.f2, n = d.fechas.length;
+  const c = mk(el, { ratio: .52, min: 300, max: 540, m: { t: 18, r: 14, b: 30, l: 40 }, label: 'Costo de fondeo promedio de los bancos y tasas pasivas del BCRP, 2017-2025' });
+  const x = d3.scaleTime().domain([ym(d.fechas[0]), ym(d.fechas[n - 1])]).range([0, c.w]);
+  const y = d3.scaleLinear().domain([0, 7.4]).range([c.h, 0]);
+  const tr = c.g.append('g');
+  const tcol = ['rgba(255,255,255,.045)', 'rgba(229,176,78,.11)', 'rgba(46,196,192,.09)'];
+  d.tramos.forEach((t, i) => {
+    const g = tr.append('g').attr('class', 'tramo');
+    g.append('rect').attr('x', x(ym(t[0]))).attr('width', x(ym(t[1])) - x(ym(t[0]))).attr('y', 0).attr('height', c.h).attr('fill', tcol[i]);
+    if (c.w > 640) g.append('text').attr('x', x(ym(t[0])) + 8).attr('y', 16 + (i === 1 ? 38 : 0)).attr('fill', '#8c98a4').style('font-size', '11px').text(t[2].length > 34 ? t[2].slice(0, t[2].indexOf(' ', 20)) + '…' : t[2]);
+  });
+  axis(c.g.append('g'), d3.axisLeft(y).ticks(7).tickSize(-c.w).tickFormat(v => v + ' %'), true);
+  axis(c.g.append('g').attr('transform', `translate(0,${c.h})`), d3.axisBottom(x).ticks(c.w < 420 ? 5 : 9).tickFormat(d3.timeFormat('%Y')));
+  const T = d.fechas.map(ym);
+  const L = k => d3.line().defined((v, i) => d[k][i] != null).x((v, i) => x(T[i])).y((v, i) => y(d[k][i])).curve(d3.curveMonotoneX)(d[k]);
+  const band = d3.area().x((v, i) => x(T[i])).y0((v, i) => y(d.p25[i])).y1((v, i) => y(d.p75[i])).curve(d3.curveMonotoneX)(d.p25);
+  const cb = clip(c.g, c.w, c.h), cm = clip(c.g, c.w, c.h), cn = clip(c.g, c.w, c.h), cx = clip(c.g, c.w, c.h);
+  c.g.append('path').attr('d', band).attr('fill', P.band).attr('clip-path', cb.url);
+  c.g.append('path').attr('d', L('tipmn_m')).attr('fill', 'none').attr('stroke', P.teal).attr('stroke-width', 1).attr('opacity', .45).attr('clip-path', cn.url);
+  c.g.append('path').attr('d', L('tipmn')).attr('fill', 'none').attr('stroke', P.teal).attr('stroke-width', 2.6).attr('clip-path', cn.url);
+  c.g.append('path').attr('d', L('tipmex')).attr('fill', 'none').attr('stroke', P.gold).attr('stroke-width', 2.4).attr('stroke-dasharray', '7 5').attr('clip-path', cx.url);
+  c.g.append('path').attr('d', L('media')).attr('fill', 'none').attr('stroke', P.main).attr('stroke-width', 3.4).attr('clip-path', cm.url).style('filter', 'drop-shadow(0 0 6px rgba(255,255,255,.35))');
+  const ann = c.g.append('g').style('opacity', 0);
+  [[d.pico, 'Máximo', -1], [d.valle, 'Mínimo', 1]].forEach(([p, lbl, s]) => {
+    const px = x(ym(p[0])), py = y(p[1]);
+    ann.append('circle').attr('cx', px).attr('cy', py).attr('r', 6).attr('fill', 'none').attr('stroke', '#fff').attr('stroke-width', 2);
+    const tx = Math.min(c.w - 6, px + (s < 0 ? 14 : -10)), ty = py + s * 34;
+    ann.append('line').attr('x1', px).attr('y1', py + s * 8).attr('x2', px).attr('y2', ty - s * 12).attr('stroke', 'rgba(255,255,255,.5)');
+    badge(ann, px, ty, [`${lbl}: ${fmt(p[1])} %`, `(${ymTxt(p[0])})`], 'middle');
+  });
+  const corr = c.g.append('g').style('opacity', 0);
+  const bx = c.w < 560 ? 4 : c.w - 236, by = c.w < 560 ? 2 : c.h - 40;
+  corr.append('rect').attr('x', bx).attr('y', by).attr('width', 230).attr('height', 30).attr('rx', 8).attr('fill', 'rgba(0,0,0,.65)').attr('stroke', 'rgba(255,255,255,.15)');
+  corr.append('text').attr('x', bx + 115).attr('y', by + 20).attr('text-anchor', 'middle').attr('fill', '#fff').style('font-size', '12px').style('font-weight', 600).text(`Correlación costo – TIPMN 12m: ${fmt(d.corr)}`);
+  const ph = c.g.append('g').style('opacity', 0);
+  ph.append('line').attr('y1', 0).attr('y2', c.h).attr('stroke', 'rgba(255,255,255,.35)').attr('stroke-dasharray', '3 3');
+  const d1 = ph.append('circle').attr('r', 6).attr('fill', P.main).style('filter', 'drop-shadow(0 0 8px #fff)');
+  const d2 = ph.append('circle').attr('r', 5).attr('fill', P.teal);
+
+  const tl = gsap.timeline({ paused: true });
+  tl.from(tr.selectAll('.tramo').nodes(), { opacity: 0, duration: .5, stagger: .15 })
+    .to(cb.node, { attr: { width: cb.full }, duration: 1.4, ease: 'none' }, .2)
+    .to(cm.node, { attr: { width: cm.full }, duration: 2, ease: 'none' }, .5)
+    .to(cn.node, { attr: { width: cn.full }, duration: 1.8, ease: 'none' }, 1.3)
+    .to(cx.node, { attr: { width: cx.full }, duration: 1.6, ease: 'none' }, 1.9)
+    .to(ann.node(), { opacity: 1, duration: .5 }, 2.8)
+    .to(corr.node(), { opacity: 1, duration: .5 }, 3.1)
+    .to(ph.node(), { opacity: 1, duration: .3 }, 3.5);
+  const st = { i: 0 };
+  const upd = () => {
+    const f = st.i, xx = x(new Date(+T[0] + (T[n - 1] - T[0]) * f / (n - 1)));
+    ph.select('line').attr('x1', xx).attr('x2', xx);
+    d1.attr('cx', xx).attr('cy', y(lerpAt(d.media, f)));
+    const tv = lerpAt(d.tipmn, f); d2.attr('cx', xx).attr('cy', tv == null ? -99 : y(tv)).style('opacity', tv == null ? 0 : 1);
+    const i = Math.round(f);
+    setRead(rd, `<b>${ymTxt(d.fechas[i])}</b> · Costo de fondeo <b class="tnum">${fmt(d.media[i])} %</b> · TIPMN 12m <b class="tnum">${d.tipmn[i] == null ? '–' : fmt(d.tipmn[i]) + ' %'}</b> · TIPMEX 12m <b class="tnum">${d.tipmex[i] == null ? '–' : fmt(d.tipmex[i]) + ' %'}</b>`);
+  };
+  upd();
+  const loop = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 1.2 }).to(st, { i: n - 1, duration: 24, ease: 'none', onUpdate: upd });
+  const steps = $$('.step', sec);
+  if (RM) { tl.progress(1); steps.forEach(s => s.classList.add('on')); return; }
+  const mm = gsap.matchMedia();
+  let drawn = false, vis = false;
+  const setSteps = p => steps.forEach((s, k) => s.classList.toggle('on', p >= k / steps.length - .02));
+  mm.add('(min-width: 900px)', () => {
+    const scr = ScrollTrigger.create({ trigger: sec.querySelector('.pin-wrap'), start: 'top top+=64', end: '+=170%', pin: true, scrub: 1, animation: tl, anticipatePin: 1, refreshPriority: 10,
+      onUpdate: s => { setSteps(s.progress); drawn = s.progress > .97; drawn && vis ? loop.play() : loop.pause(); } });
+    return () => scr.kill();
+  });
+  mm.add('(max-width: 899px)', () => {
+    steps.forEach(s => s.classList.add('on'));
+    tl.duration(4.2);
+    const s1 = ScrollTrigger.create({ trigger: el, start: 'top 78%', once: true, onEnter: () => tl.play() });
+    tl.eventCallback('onComplete', () => { drawn = true; if (vis) loop.play(); });
+    return () => s1.kill();
+  });
+  ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onToggle: s => { vis = s.isActive; drawn && vis ? loop.play() : loop.pause(); } });
+}
+
+/* ================================================================ FIGURA 3 */
+function fig3(el, rd) {
+  const d = D.f3, B = d.cajas;
+  const narrow = el.clientWidth < 520;
+  const c = mk(el, { H: B.length * (narrow ? 26 : 29) + 56, m: { t: 26, r: narrow ? 44 : 56, b: 32, l: 104 }, label: 'Distribución del costo de fondeo mensual por banco' });
+  const x = d3.scaleLinear().domain([0, 8.6]).range([0, c.w]);
+  const y = d3.scaleBand().domain(B.map(b => b.b)).range([0, c.h]).padding(.2);
+  axis(c.g.append('g').attr('transform', `translate(0,${c.h})`), d3.axisBottom(x).ticks(narrow ? 5 : 9).tickFormat(v => v + ' %'));
+  c.g.append('g').call(d3.axisBottom(x).ticks(narrow ? 5 : 9).tickSize(c.h).tickFormat('')).call(s => { s.select('.domain').remove(); s.selectAll('line').attr('stroke', P.grid); });
+  const hl = c.g.append('rect').attr('x', -100).attr('y', 0).attr('width', c.w + 100 + c.m.r).attr('height', y.step()).attr('rx', 8).attr('fill', 'rgba(255,255,255,.06)').style('opacity', 0);
+  c.g.append('g').selectAll('text').data(B).join('text').attr('x', -10).attr('y', b => y(b.b) + y.bandwidth() / 2).attr('dy', '.35em').attr('text-anchor', 'end')
+    .attr('fill', b => b.grande ? '#fff' : '#c7ced6').style('font-size', '11.5px').style('font-weight', b => b.grande ? 700 : 400).text(b => b.b.replace(/_/g, ' '));
+  c.g.append('g').selectAll('text').data(B).join('text').attr('x', c.w + 8).attr('y', b => y(b.b) + y.bandwidth() / 2).attr('dy', '.35em')
+    .attr('fill', '#e5e5ea').style('font-size', '11.5px').attr('class', 'tnum').text(b => fmt(b.med));
+  let seed = 20242005; const rnd = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
+  const dots = c.g.append('g'), boxes = c.g.append('g');
+  const rowsDots = [], rowsBox = [];
+  B.forEach(b => {
+    const cy = y(b.b) + y.bandwidth() / 2, col = b.grande ? P.main : P.teal;
+    const gd = dots.append('g'); rowsDots.push(gd.node());
+    b.v.forEach(v => gd.append('circle').attr('cx', x(v)).attr('cy', cy + (rnd() - .5) * y.bandwidth() * .8).attr('r', 1.7).attr('fill', col).attr('opacity', .32));
+    const gb = boxes.append('g'); rowsBox.push(gb.node());
+    gb.append('line').attr('x1', x(b.lo)).attr('x2', x(b.q1)).attr('y1', cy).attr('y2', cy).attr('stroke', col).attr('stroke-width', 1.4);
+    gb.append('line').attr('x1', x(b.q3)).attr('x2', x(b.hi)).attr('y1', cy).attr('y2', cy).attr('stroke', col).attr('stroke-width', 1.4);
+    [b.lo, b.hi].forEach(v => gb.append('line').attr('x1', x(v)).attr('x2', x(v)).attr('y1', cy - 5).attr('y2', cy + 5).attr('stroke', col).attr('stroke-width', 1.4));
+    gb.append('rect').attr('x', x(b.q1)).attr('width', x(b.q3) - x(b.q1)).attr('y', cy - y.bandwidth() * .32).attr('height', y.bandwidth() * .64).attr('rx', 3).attr('fill', 'rgba(11,15,20,.55)').attr('stroke', col).attr('stroke-width', 1.6);
+    gb.append('line').attr('x1', x(b.med)).attr('x2', x(b.med)).attr('y1', cy - y.bandwidth() * .32).attr('y2', cy + y.bandwidth() * .32).attr('stroke', P.gold).attr('stroke-width', 3.2);
+  });
+  const mx = x(d.mediana);
+  const med = c.g.append('g');
+  med.append('line').attr('x1', mx).attr('x2', mx).attr('y1', -6).attr('y2', c.h).attr('stroke', P.red).attr('stroke-width', 1.4).attr('stroke-dasharray', '5 4');
+  med.append('text').attr('x', mx).attr('y', -12).attr('text-anchor', 'middle').attr('fill', P.red).style('font-size', '11.5px').style('font-weight', 600).text(`Mediana del sistema: ${fmt(d.mediana)} %`);
+  const intro = gsap.timeline({ paused: true })
+    .from(rowsBox, { scaleX: 0, svgOrigin: `${mx} 0`, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: .05 })
+    .from(rowsDots, { opacity: 0, duration: .8, stagger: .04 }, .3)
+    .from(med.node(), { opacity: 0, duration: .5 }, .2);
+  const loop = gsap.timeline({ paused: true, repeat: -1 }).set(hl.node(), { opacity: 1 });
+  B.forEach(b => loop.to(hl.node(), { attr: { y: y(b.b) - (y.step() - y.bandwidth()) / 2 }, duration: .5, ease: 'power2.inOut' })
+    .call(() => setRead(rd, `<b>${esc(b.b.replace(/_/g, ' '))}</b>${b.grande ? ' (banco grande)' : ''} · mediana <b class="tnum">${fmt(b.med)} %</b> · la mitad de sus meses entre <b class="tnum">${fmt(b.q1)} %</b> y <b class="tnum">${fmt(b.q3)} %</b>`))
+    .to({}, { duration: 1.2 }));
+  setRead(rd, 'Cada punto es un mes de un banco; la caja marca el 50 % central y la línea dorada, su mediana.');
+  stage(el, intro, loop);
+}
+
+/* ================================================================ FIGURA 4 */
+function fig4(el, rd) {
+  const d = D.f4, nb = d.bancos.length, na = d.anios.length;
+  const narrow = el.clientWidth < 560;
+  const c = mk(el, { H: nb * (narrow ? 26 : 30) + 70, m: { t: 44, r: 6, b: 26, l: 104 }, label: 'Costo de fondeo promedio por banco y año' });
+  const x = d3.scaleBand().domain(d.anios).range([0, c.w]).padding(.06);
+  const y = d3.scaleBand().domain(d.bancos).range([0, c.h]).padding(.08);
+  const col = d3.scaleLinear().domain([.1, 2.4, 4.8, 7.7]).range(['#0f2230', '#145f63', '#25a8a3', '#F2C76B']);
+  c.g.append('g').selectAll('text').data(d.bancos).join('text').attr('x', -8).attr('y', b => y(b) + y.bandwidth() / 2).attr('dy', '.35em').attr('text-anchor', 'end').attr('fill', '#c7ced6').style('font-size', '11px').text(b => b.replace(/_/g, ' '));
+  const yrs = c.g.append('g').selectAll('text').data(d.anios).join('text').attr('x', a => x(a) + x.bandwidth() / 2).attr('y', c.h + 18).attr('text-anchor', 'middle').attr('fill', '#c7ced6').style('font-size', narrow ? '10px' : '12px').text(a => narrow ? "'" + String(a).slice(2) : a);
+  c.g.append('text').attr('x', c.w / 2).attr('y', -32).attr('text-anchor', 'middle').attr('fill', '#8c98a4').style('font-size', '11px').text('Promedio del sistema (%)');
+  const proms = c.g.append('g').selectAll('text').data(d.prom).join('text').attr('x', (v, j) => x(d.anios[j]) + x.bandwidth() / 2).attr('y', -12).attr('text-anchor', 'middle').attr('fill', '#9aa5b1').style('font-size', narrow ? '9px' : '11.5px').attr('class', 'tnum').text(v => fmt(v, narrow ? 1 : 2));
+  const cells = [];
+  d.v.forEach((row, i) => row.forEach((v, j) => {
+    const g = c.g.append('g').attr('transform', `translate(${x(d.anios[j])},${y(d.bancos[i])})`);
+    g.append('rect').attr('width', x.bandwidth()).attr('height', y.bandwidth()).attr('rx', 4).attr('fill', v == null ? 'rgba(255,255,255,.03)' : col(v));
+    g.append('text').attr('x', x.bandwidth() / 2).attr('y', y.bandwidth() / 2).attr('dy', '.35em').attr('text-anchor', 'middle').attr('class', 'tnum')
+      .attr('fill', v == null ? '#4a5560' : v > 5.2 ? '#0b0f14' : '#e8eef2').style('font-size', narrow ? '9.5px' : '11.5px').style('font-weight', 600).text(v == null ? '–' : fmt(v, 1));
+    cells.push({ n: g.node(), k: i + j });
+  }));
+  const box = c.g.append('rect').attr('x', 0).attr('y', -26).attr('height', c.h + 26 + 4).attr('width', x.bandwidth() + 4).attr('rx', 8).attr('fill', 'none').attr('stroke', '#fff').attr('stroke-width', 2).style('opacity', 0);
+  const intro = gsap.timeline({ paused: true });
+  cells.forEach(cn => intro.from(cn.n, { opacity: 0, scale: .5, transformOrigin: '50% 50%', duration: .5, ease: 'back.out(1.6)' }, cn.k * .035));
+  const mn = d3.minIndex(d.prom), mxI = d3.maxIndex(d.prom);
+  const loop = gsap.timeline({ paused: true, repeat: -1 }).set(box.node(), { opacity: 1 });
+  d.anios.forEach((a, j) => loop.to(box.node(), { attr: { x: x(a) - 2 }, duration: .55, ease: 'power2.inOut' })
+    .call(() => { proms.attr('fill', (v, k) => k === j ? '#fff' : '#9aa5b1').style('font-weight', (v, k) => k === j ? 800 : 400);
+      setRead(rd, `<b>${a}</b> · costo promedio del sistema <b class="tnum">${fmt(d.prom[j])} %</b>${j === mn ? ' · el año más barato' : j === mxI ? ' · el año más caro' : ''}`); })
+    .to({}, { duration: 1.3 }));
+  setRead(rd, 'Colores más claros y dorados = fondeo más caro. Los guiones son años sin dato del banco.');
+  stage(el, intro, loop);
+}
+
+/* ================================================================ FIGURA 5 */
+function fig5(el, rd) {
+  const d = D.f5, n = d.vars.length;
+  const W0 = el.clientWidth, lw = W0 < 520 ? 104 : 140;
+  const side = Math.min(W0 - lw - 8, 640);
+  const c = mk(el, { H: side + (W0 < 520 ? 100 : 120), m: { t: 8, r: 8, b: W0 < 520 ? 92 : 112, l: lw }, label: 'Matriz de correlaciones de Pearson' });
+  const cs = side / n, wide = cs > 54;
+  const col = v => v < 0 ? d3.interpolateRgb('#1a222b', '#3E8EDE')(-v) : d3.interpolateRgb('#1a222b', '#E2565C')(v);
+  const cells = [];
+  d.celdas.forEach(([i, j, v, s]) => {
+    const g = c.g.append('g').attr('transform', `translate(${j * cs},${i * cs})`);
+    g.append('rect').attr('width', cs - 2).attr('height', cs - 2).attr('rx', 4).attr('fill', col(v));
+    g.append('text').attr('x', cs / 2 - 1).attr('y', cs / 2).attr('dy', '.35em').attr('text-anchor', 'middle').attr('fill', Math.abs(v) > .55 ? '#fff' : '#d5dbe1')
+      .style('font-size', wide ? '11.5px' : '9.5px').style('font-weight', 600).attr('class', 'tnum').text(i === j ? '1' : fmt(v) + (wide ? s : ''));
+    cells.push({ n: g.node(), i, j, v, s });
+  });
+  c.g.append('g').selectAll('text').data(d.vars).join('text').attr('x', -8).attr('y', (v, i) => i * cs + cs / 2).attr('dy', '.35em').attr('text-anchor', 'end').attr('fill', '#c7ced6').style('font-size', '11.5px').text(v => v);
+  c.g.append('g').selectAll('text').data(d.vars).join('text').attr('transform', (v, j) => `translate(${j * cs + cs / 2},${side + 10}) rotate(-40)`).attr('text-anchor', 'end').attr('fill', '#c7ced6').style('font-size', '11.5px').text(v => v);
+  const box = c.g.append('rect').attr('x', 0).attr('y', 0).attr('width', cs + 2).attr('height', cs + 2).attr('rx', 6).attr('fill', 'none').attr('stroke', '#fff').attr('stroke-width', 2.2).style('opacity', 0);
+  const intro = gsap.timeline({ paused: true });
+  cells.forEach(cl => intro.from(cl.n, { opacity: 0, scale: .3, transformOrigin: '50% 50%', duration: .45, ease: 'back.out(1.8)' }, (cl.i - cl.j) * .09 + cl.j * .02));
+  const tour = cells.filter(cl => (cl.j === 0 && cl.i > 0) || (cl.i === 7 && cl.j === 6) || (cl.i === 5 && cl.j === 2));
+  const loop = gsap.timeline({ paused: true, repeat: -1 }).set(box.node(), { opacity: 1 });
+  tour.forEach(cl => loop.to(box.node(), { attr: { x: cl.j * cs - 2, y: cl.i * cs - 2 }, duration: .5, ease: 'power2.inOut' })
+    .call(() => setRead(rd, `<b>${esc(d.vars[cl.i])}</b> ↔ <b>${esc(d.vars[cl.j])}</b> · r = <b class="tnum">${fmt(cl.v)}</b>${cl.s ? ' ' + cl.s + (cl.s === '***' ? ' (p &lt; 0.01)' : cl.s === '**' ? ' (p &lt; 0.05)' : ' (p &lt; 0.10)') : ' (no significativa)'}`))
+    .to({}, { duration: 1.4 }));
+  setRead(rd, `N = ${d.n.toLocaleString('es-PE').replace(/[,.]/g, ' ')} observaciones banco-mes. Rojo: se mueven juntas; azul: en sentido contrario.`);
+  stage(el, intro, loop);
+}
+
+/* ================================================================ FIGURA 6 */
+function fig6(el, rd) {
+  const d = D.f6, W = Math.max(300, el.clientWidth);
+  const cols = W >= 760 ? 3 : W >= 420 ? 2 : 1, gap = 14;
+  const pw = (W - gap * (cols - 1)) / cols, ph = Math.max(190, pw * .84);
+  const rows = Math.ceil(d.paneles.length / cols);
+  const c = mk(el, { H: rows * ph + (rows - 1) * gap, m: { t: 0, r: 0, b: 0, l: 0 }, label: 'Gráficos de regresión parcial del modelo principal' });
+  const ycol = d3.scaleLinear().domain([2018, 2021.5, 2025]).range([P.gold, P.teal, '#9FC8F0']);
+  const allPts = [], lines = [];
+  d.paneles.forEach((p, k) => {
+    const ox = (k % cols) * (pw + gap), oy = Math.floor(k / cols) * (ph + gap);
+    const m = { t: 44, r: 10, b: 24, l: 36 }, w = pw - m.l - m.r, h = ph - m.t - m.b;
+    const g = c.g.append('g').attr('transform', `translate(${ox + m.l},${oy + m.t})`);
+    c.g.append('rect').attr('x', ox).attr('y', oy).attr('width', pw).attr('height', ph).attr('rx', 16).attr('fill', 'rgba(255,255,255,.025)').attr('stroke', 'rgba(255,255,255,.06)').lower();
+    const xe = d3.extent(p.x), ye = d3.extent(p.y), px = (xe[1] - xe[0]) * .08, py = (ye[1] - ye[0]) * .08;
+    const x = d3.scaleLinear().domain([xe[0] - px, xe[1] + px]).range([0, w]).nice();
+    const y = d3.scaleLinear().domain([ye[0] - py, ye[1] + py]).range([h, 0]).nice();
+    axis(g.append('g').attr('transform', `translate(0,${h})`), d3.axisBottom(x).ticks(4));
+    axis(g.append('g'), d3.axisLeft(y).ticks(4));
+    g.append('line').attr('x1', 0).attr('x2', w).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', 'rgba(255,255,255,.14)');
+    g.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', h).attr('stroke', 'rgba(255,255,255,.14)');
+    const cp = clipBox(g, 0, 0, w, h);
+    const sig = p.p < .05, lc = sig ? P.red : P.steel;
+    const xs = d3.range(30).map(i => xe[0] + (xe[1] - xe[0]) * i / 29);
+    const bandP = g.append('path').attr('clip-path', cp).attr('fill', 'rgba(120,180,205,.16)')
+      .attr('d', d3.area().x(v => x(v)).y0(v => y((p.b - d.t * p.ee) * v)).y1(v => y((p.b + d.t * p.ee) * v))(xs));
+    const pts = g.append('g').selectAll('circle').data(p.x.map((v, i) => ({ x: v, y: p.y[i], a: d.anios[i] }))).join('circle')
+      .attr('cx', q => x(q.x)).attr('cy', q => y(q.y)).attr('r', 3.6).attr('fill', q => ycol(q.a)).attr('stroke', '#0b0f14').attr('stroke-width', .6).attr('opacity', .9);
+    allPts.push(...pts.nodes());
+    const ln = g.append('path').attr('clip-path', cp).attr('fill', 'none').attr('stroke', lc).attr('stroke-width', 2.6);
+    const draw = k2 => ln.attr('d', d3.line().x(v => x(v)).y(v => y(p.b * k2 * v))([xe[0], xe[1]]));
+    draw(1); lines.push({ draw, band: bandP.node() });
+    g.append('text').attr('x', -m.l + 14).attr('y', -24).attr('fill', '#fff').style('font-size', '13px').style('font-weight', 700).text(`(${'abcdef'[k]}) ${p.t}`);
+    g.append('text').attr('x', -m.l + 14).attr('y', -8).attr('fill', sig ? P.red : '#9aa5b1').style('font-size', '11.5px').style('font-weight', 600).attr('class', 'tnum').text(`β = ${fmt(p.b, 3)}${p.est} · p = ${fmt(p.p, 3)}`);
+  });
+  const intro = gsap.timeline({ paused: true })
+    .from(allPts, { attr: { r: 0 }, duration: .6, ease: 'back.out(2)', stagger: { each: .0025, from: 'random' } })
+    .from(lines.map(l => l.band), { opacity: 0, duration: .8 }, .6);
+  lines.forEach(l => { const o = { k: 0 }; intro.fromTo(o, { k: 0 }, { k: 1, duration: 1.4, ease: 'elastic.out(1,.6)', onUpdate: () => l.draw(o.k) }, .8); });
+  const loop = gsap.timeline({ paused: true, repeat: -1 });
+  d3.range(2018, 2026).forEach(a => {
+    const on = allPts.filter(n => n.__data__.a === a), off = allPts.filter(n => n.__data__.a !== a);
+    loop.to(off, { opacity: .1, attr: { r: 3 }, duration: .5 }).to(on, { opacity: 1, attr: { r: 5 }, duration: .5 }, '<')
+      .call(() => setRead(rd, `Año del cambio: <b>${a}</b> · ${on.length / 6} bancos. Línea roja = coeficiente significativo al 5 %.`))
+      .to({}, { duration: 1.1 });
+  });
+  loop.to(allPts, { opacity: .9, attr: { r: 3.6 }, duration: .5 }).call(() => setRead(rd, 'Todos los años juntos. Solo adeudados, TIPMN y TIPMEX tienen pendiente significativa.')).to({}, { duration: 2 });
+  setRead(rd, 'Cada punto es el cambio de un banco entre dos diciembres, ya descontado el efecto de las demás variables.');
+  stage(el, intro, loop);
+}
+
+/* ================================================================ FIGURA 7 */
+function fig7(el, rd) {
+  const d = D.f7, W0 = el.clientWidth, short = W0 < 640;
+  const labels = short ? ['ln Depósitos', 'ln Adeudados', 'ln Deuda subord.', 'ln Patrimonio', 'TIPMN 12m', 'TIPMEX 12m'] : d.vars;
+  const c = mk(el, { H: d.vars.length * (short ? 64 : 74) + 46, m: { t: 10, r: 16, b: 36, l: short ? 108 : 210 }, label: 'Coeficientes e intervalos de confianza al 95 % de los tres modelos' });
+  const x = d3.scaleLinear().domain([-1.35, 1.42]).range([0, c.w]);
+  const y = d3.scaleBand().domain(d3.range(d.vars.length)).range([0, c.h]).padding(.1);
+  axis(c.g.append('g').attr('transform', `translate(0,${c.h})`), d3.axisBottom(x).ticks(short ? 5 : 8));
+  c.g.append('g').call(d3.axisBottom(x).ticks(short ? 5 : 8).tickSize(c.h).tickFormat('')).call(s => { s.select('.domain').remove(); s.selectAll('line').attr('stroke', P.grid); });
+  d3.range(1, d.vars.length).forEach(i => c.g.append('line').attr('x1', -c.m.l + 10).attr('x2', c.w).attr('y1', y(i) - y.step() * .05).attr('y2', y(i) - y.step() * .05).attr('stroke', 'rgba(255,255,255,.06)'));
+  c.g.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', c.h).attr('stroke', P.red).attr('stroke-dasharray', '5 4').attr('stroke-width', 1.4);
+  c.g.append('g').selectAll('text').data(labels).join('text').attr('x', -12).attr('y', (v, i) => y(i) + y.bandwidth() / 2).attr('dy', '.35em').attr('text-anchor', 'end').attr('fill', '#c7ced6').style('font-size', '12px').text(v => v);
+  const MC = { m1: P.steel, m2: P.teal, m3: P.main }, off = { m1: -.28, m2: 0, m3: .28 };
+  const groups = {}, ciNodes = [], ptNodes = [];
+  d.modelos.forEach(md => {
+    const g = c.g.append('g'); groups[md.k] = g.node();
+    md.f.forEach(([b, lo, hi, p], i) => {
+      const yy = y(i) + y.bandwidth() / 2 + off[md.k] * y.bandwidth();
+      const ci = g.append('line').attr('x1', x(lo)).attr('x2', x(hi)).attr('y1', yy).attr('y2', yy).attr('stroke', MC[md.k]).attr('stroke-width', 2.6).attr('stroke-linecap', 'round');
+      ci.node().__b = x(b); ci.node().__lo = x(lo); ci.node().__hi = x(hi); ciNodes.push(ci.node());
+      ptNodes.push(g.append('circle').attr('cx', x(b)).attr('cy', yy).attr('r', 5.5).attr('fill', p < .05 ? MC[md.k] : P.bg).attr('stroke', MC[md.k]).attr('stroke-width', 2).node());
+    });
+  });
+  const intro = gsap.timeline({ paused: true }).from(ptNodes, { y: -24, opacity: 0, duration: .6, ease: 'bounce.out', stagger: .03 });
+  ciNodes.forEach((n, k) => intro.fromTo(n, { attr: { x1: n.__b, x2: n.__b } }, { attr: { x1: n.__lo, x2: n.__hi }, duration: 1, ease: 'power3.out', immediateRender: true }, .4 + k * .02));
+  const loop = gsap.timeline({ paused: true, repeat: -1 });
+  d.modelos.forEach(md => {
+    const sig = md.f.filter(f => f[3] < .05).length;
+    loop.to(Object.values(groups), { opacity: (i, n) => n === groups[md.k] ? 1 : .15, duration: .5 })
+      .call(() => setRead(rd, `<b>${esc(md.nombre)}</b> · ${sig} de 6 coeficientes con p &lt; 0.05 (punto relleno).`)).to({}, { duration: 2.2 });
+  });
+  loop.to(Object.values(groups), { opacity: 1, duration: .5 }).call(() => setRead(rd, 'Los tres modelos juntos: adeudados y las dos tasas mantienen el signo positivo en todos.')).to({}, { duration: 2.4 });
+  setRead(rd, 'Punto relleno: p &lt; 0.05 · punto vacío: no significativo. La línea es el intervalo de confianza al 95 %.');
+  stage(el, intro, loop);
+}
+
+/* ================================================================ FIGURA 8 */
+function fig8a(el, rd) {
+  const d = D.f8;
+  const c = mk(el, { ratio: .82, min: 300, max: 470, m: { t: 16, r: 12, b: 36, l: 44 }, label: 'Regresión parcial del ROE anual sobre el costo de fondeo' });
+  const xe = d3.extent(d.x);
+  const x = d3.scaleLinear().domain([xe[0] - .15, xe[1] + .15]).range([0, c.w]);
+  const y = d3.scaleLinear().domain(d.ylim).range([c.h, 0]);
+  axis(c.g.append('g').attr('transform', `translate(0,${c.h})`), d3.axisBottom(x).ticks(6));
+  axis(c.g.append('g'), d3.axisLeft(y).ticks(6));
+  c.g.append('line').attr('x1', 0).attr('x2', c.w).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', 'rgba(255,255,255,.14)');
+  c.g.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', c.h).attr('stroke', 'rgba(255,255,255,.14)');
+  const cp = clipBox(c.g, 0, 0, c.w, c.h);
+  const xs = d3.range(30).map(i => xe[0] + (xe[1] - xe[0]) * i / 29);
+  const band = c.g.append('path').attr('clip-path', cp).attr('fill', 'rgba(120,180,205,.16)').attr('d', d3.area().x(v => x(v)).y0(v => y((d.b - d.t * d.ee) * v)).y1(v => y((d.b + d.t * d.ee) * v))(xs));
+  const pts = d.x.map((v, i) => ({ x: v, y: d.y[i], g: d.grande[i] })).filter(p => p.y >= d.ylim[0] && p.y <= d.ylim[1]);
+  const dots = c.g.append('g').selectAll('circle').data(pts).join('circle').attr('cx', p => x(p.x)).attr('cy', p => y(p.y)).attr('r', 4).attr('fill', p => p.g ? P.main : P.teal).attr('opacity', .85).attr('stroke', '#0b0f14').attr('stroke-width', .6);
+  const ln = c.g.append('path').attr('clip-path', cp).attr('fill', 'none').attr('stroke', P.red).attr('stroke-width', 2.8);
+  const draw = k => ln.attr('d', d3.line().x(v => x(v)).y(v => y(d.b * k * v))([xe[0], xe[1]]));
+  draw(1);
+  badge(c.g, 10, 16, [`β = ${fmt(d.b)}${stars(d.p)} · p = ${fmt(d.p, 3)}`]);
+  c.g.append('text').attr('x', c.w / 2).attr('y', c.h + 32).attr('text-anchor', 'middle').attr('fill', '#8c98a4').style('font-size', '11px').text('Costo de fondeo, residual (pp)');
+  const o = { k: 0 };
+  const intro = gsap.timeline({ paused: true }).from(dots.nodes(), { attr: { r: 0 }, duration: .5, stagger: { each: .006, from: 'random' }, ease: 'back.out(2)' })
+    .from(band.node(), { opacity: 0, duration: .8 }, .5).fromTo(o, { k: 0 }, { k: 1, duration: 1.5, ease: 'elastic.out(1,.55)', onUpdate: () => draw(o.k) }, .7);
+  const big = dots.nodes().filter(n => n.__data__.g), small = dots.nodes().filter(n => !n.__data__.g);
+  const loop = gsap.timeline({ paused: true, repeat: -1 })
+    .to(small, { opacity: .12, duration: .6 }).call(() => setRead(rd, 'Bancos <b>grandes</b> (BCP, BBVA, Scotiabank, Interbank): cada punto es un banco-año.')).to({}, { duration: 2.6 })
+    .to(small, { opacity: .85, duration: .6 }).to(big, { opacity: .12, duration: .6 }, '<').call(() => setRead(rd, 'Bancos <b>medianos y pequeños</b>: también siguen la pendiente negativa.')).to({}, { duration: 2.6 })
+    .to(big, { opacity: .85, duration: .6 }).call(() => setRead(rd, `Todos: un punto más de costo, <b class="tnum">${fmt(Math.abs(d.b), 1)}</b> puntos menos de ROE en promedio.`)).to({}, { duration: 2.6 });
+  setRead(rd, 'Cada punto es un banco-año, ya descontados la capitalización, el tamaño y la tasa pasiva.');
+  stage(el, intro, loop);
+}
+function fig8b(el, rd) {
+  const d = D.f8, n = d.fechas.length, T = d.fechas.map(ym);
+  const c = mk(el, { ratio: .66, min: 300, max: 470, m: { t: 16, r: 44, b: 36, l: 44 }, label: 'Costo de fondeo promedio y ROE mediano, mes a mes' });
+  const x = d3.scaleTime().domain([T[0], T[n - 1]]).range([0, c.w]);
+  const yl = d3.scaleLinear().domain([1.4, 4.9]).range([c.h, 0]);
+  const yr = d3.scaleLinear().domain([2, 16.5]).range([c.h, 0]);
+  axis(c.g.append('g'), d3.axisLeft(yl).ticks(6).tickSize(-c.w).tickFormat(v => v + ' %'), true).selectAll('.tick text').attr('fill', '#dfe5ea');
+  axis(c.g.append('g').attr('transform', `translate(${c.w},0)`), d3.axisRight(yr).ticks(6).tickFormat(v => v + ' %')).selectAll('.tick text').attr('fill', P.gold);
+  axis(c.g.append('g').attr('transform', `translate(0,${c.h})`), d3.axisBottom(x).ticks(c.w < 420 ? 5 : 9).tickFormat(d3.timeFormat('%Y')));
+  const c1 = clip(c.g, c.w, c.h), c2 = clip(c.g, c.w, c.h);
+  c.g.append('path').attr('clip-path', c1.url).attr('fill', 'none').attr('stroke', P.main).attr('stroke-width', 3).attr('d', d3.line().x((v, i) => x(T[i])).y(v => yl(v)).curve(d3.curveMonotoneX)(d.costo));
+  c.g.append('path').attr('clip-path', c2.url).attr('fill', 'none').attr('stroke', P.gold).attr('stroke-width', 2.6).attr('d', d3.line().x((v, i) => x(T[i])).y(v => yr(v)).curve(d3.curveMonotoneX)(d.roe));
+  const ph = c.g.append('g').style('opacity', 0);
+  ph.append('line').attr('y1', 0).attr('y2', c.h).attr('stroke', 'rgba(255,255,255,.35)').attr('stroke-dasharray', '3 3');
+  const a = ph.append('circle').attr('r', 6).attr('fill', P.main), b = ph.append('circle').attr('r', 6).attr('fill', P.gold);
+  const intro = gsap.timeline({ paused: true }).to(c1.node, { attr: { width: c1.full }, duration: 2.4, ease: 'power2.inOut' }).to(c2.node, { attr: { width: c2.full }, duration: 2.4, ease: 'power2.inOut' }, .3).to(ph.node(), { opacity: 1, duration: .3 });
+  const st = { i: 0 };
+  const upd = () => {
+    const f = st.i, xx = x(new Date(+T[0] + (T[n - 1] - T[0]) * f / (n - 1)));
+    ph.select('line').attr('x1', xx).attr('x2', xx); a.attr('cx', xx).attr('cy', yl(lerpAt(d.costo, f))); b.attr('cx', xx).attr('cy', yr(lerpAt(d.roe, f)));
+    const i = Math.round(f);
+    setRead(rd, `<b>${ymTxt(d.fechas[i])}</b> · Costo de fondeo <b class="tnum">${fmt(d.costo[i])} %</b> · ROE mediano <b class="tnum" style="color:${P.gold}">${fmt(d.roe[i], 1)} %</b>`);
+  };
+  upd();
+  const loop = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 1 }).to(st, { i: n - 1, duration: 22, ease: 'none', onUpdate: upd });
+  stage(el, intro, loop);
+}
+
+/* ================================================================ FIGURA 9 */
+function fig9(el, rd) {
+  const d = D.f9, W = Math.max(300, el.clientWidth), cols = W >= 680 ? 2 : 1, gap = 14;
+  const pw = (W - gap * (cols - 1)) / cols, ph = Math.max(230, Math.min(330, pw * .7));
+  const c = mk(el, { H: (4 / cols) * ph + (4 / cols - 1) * gap, m: { t: 0, r: 0, b: 0, l: 0 }, label: 'Diagnóstico de los residuos del modelo principal' });
+  const panel = (k, title, sub) => {
+    const ox = (k % cols) * (pw + gap), oy = Math.floor(k / cols) * (ph + gap);
+    c.g.append('rect').attr('x', ox).attr('y', oy).attr('width', pw).attr('height', ph).attr('rx', 16).attr('fill', 'rgba(255,255,255,.025)').attr('stroke', 'rgba(255,255,255,.06)');
+    const m = { t: 50, r: 14, b: 26, l: 40 };
+    const g = c.g.append('g').attr('transform', `translate(${ox + m.l},${oy + m.t})`);
+    g.append('text').attr('x', -m.l + 14).attr('y', -28).attr('fill', '#fff').style('font-size', '13px').style('font-weight', 700).text(title);
+    g.append('text').attr('x', -m.l + 14).attr('y', -11).attr('fill', '#9aa5b1').style('font-size', '11.5px').attr('class', 'tnum').text(sub);
+    return { g, w: pw - m.l - m.r, h: ph - m.t - m.b };
+  };
+  const tl = gsap.timeline({ paused: true });
+  // (a) histograma
+  let p = panel(0, '(a) Histograma de residuos', `Jarque-Bera = ${fmt(d.jb[0])} · p = ${fmt(d.jb[1], 3)}`);
+  let x = d3.scaleLinear().domain([-1.85, 1.85]).range([0, p.w]), y = d3.scaleLinear().domain([0, d3.max(d.hist.d) * 1.1]).range([p.h, 0]);
+  axis(p.g.append('g').attr('transform', `translate(0,${p.h})`), d3.axisBottom(x).ticks(6)); axis(p.g.append('g'), d3.axisLeft(y).ticks(4));
+  const bars = p.g.append('g').selectAll('rect').data(d.hist.d).join('rect').attr('x', (v, i) => x(d.hist.bordes[i]) + .5).attr('width', (v, i) => x(d.hist.bordes[i + 1]) - x(d.hist.bordes[i]) - 1)
+    .attr('y', v => y(v)).attr('height', v => p.h - y(v)).attr('fill', 'rgba(120,180,205,.35)').attr('stroke', 'rgba(160,210,230,.6)');
+  const cA = clip(p.g, p.w, p.h);
+  p.g.append('path').attr('clip-path', cA.url).attr('fill', 'none').attr('stroke', P.gold).attr('stroke-width', 2.4).attr('d', d3.line().x((v, i) => x(d.hist.xs[i])).y(v => y(v))(d.hist.normal));
+  p.g.append('path').attr('clip-path', cA.url).attr('fill', 'none').attr('stroke', P.main).attr('stroke-width', 1.8).attr('stroke-dasharray', '6 4').attr('d', d3.line().x((v, i) => x(d.hist.xs[i])).y(v => y(v))(d.hist.kde));
+  tl.from(bars.nodes(), { attr: { y: p.h, height: 0 }, duration: .7, ease: 'power3.out', stagger: .03 }).to(cA.node, { attr: { width: cA.full }, duration: 1.2, ease: 'power2.inOut' }, .5);
+  const hbars = bars.nodes(), bord = d.hist.bordes;
+  // (b) Q-Q
+  p = panel(1, '(b) Gráfico Q-Q', 'Si los puntos siguen la línea, los residuos son normales');
+  x = d3.scaleLinear().domain(d3.extent(d.qq.x)).nice().range([0, p.w]); y = d3.scaleLinear().domain([Math.min(d3.min(d.qq.y), d3.min(d.qq.lo)), Math.max(d3.max(d.qq.y), d3.max(d.qq.hi))]).nice().range([p.h, 0]);
+  axis(p.g.append('g').attr('transform', `translate(0,${p.h})`), d3.axisBottom(x).ticks(6)); axis(p.g.append('g'), d3.axisLeft(y).ticks(5));
+  p.g.append('path').attr('fill', 'rgba(120,180,205,.14)').attr('d', d3.area().x((v, i) => x(d.qq.x[i])).y0((v, i) => y(d.qq.lo[i])).y1((v, i) => y(d.qq.hi[i]))(d.qq.x));
+  p.g.append('path').attr('fill', 'none').attr('stroke', P.gold).attr('stroke-width', 2.2).attr('d', d3.line().x((v, i) => x(d.qq.x[i])).y(v => y(v))(d.qq.linea));
+  const qq = p.g.append('g').selectAll('circle').data(d.qq.x).join('circle').attr('cx', v => x(v)).attr('cy', (v, i) => y(d.qq.y[i])).attr('r', 3.2).attr('fill', P.main).attr('opacity', .85);
+  const qh = p.g.append('circle').attr('r', 8).attr('fill', 'none').attr('stroke', P.gold).attr('stroke-width', 2.4).style('opacity', 0);
+  const qx = x, qy = y;
+  tl.from(qq.nodes(), { opacity: 0, duration: .25, stagger: .008 }, .3);
+  // (c) residuos vs ajustados
+  p = panel(2, '(c) Residuos frente a ajustados', `Breusch-Pagan = ${fmt(d.bp[0])} · p = ${fmt(d.bp[1], 3)}`);
+  x = d3.scaleLinear().domain(d3.extent(d.ra.x)).nice().range([0, p.w]); y = d3.scaleLinear().domain(d3.extent(d.ra.y)).nice().range([p.h, 0]);
+  axis(p.g.append('g').attr('transform', `translate(0,${p.h})`), d3.axisBottom(x).ticks(6)); axis(p.g.append('g'), d3.axisLeft(y).ticks(5));
+  p.g.append('line').attr('x1', 0).attr('x2', p.w).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', 'rgba(255,255,255,.3)').attr('stroke-dasharray', '4 4');
+  const rc = p.g.append('g').selectAll('circle').data(d.ra.x).join('circle').attr('cx', v => x(v)).attr('cy', (v, i) => y(d.ra.y[i])).attr('r', 3.2).attr('fill', P.teal).attr('opacity', .85);
+  const cC = clip(p.g, p.w, p.h);
+  p.g.append('path').attr('clip-path', cC.url).attr('fill', 'none').attr('stroke', P.red).attr('stroke-width', 2.4).attr('d', d3.line().x((v, i) => x(d.ra.sx[i])).y(v => y(v))(d.ra.sy));
+  tl.from(rc.nodes(), { opacity: 0, attr: { r: 0 }, duration: .3, stagger: { each: .006, from: 'random' } }, .5).to(cC.node, { attr: { width: cC.full }, duration: 1.2 }, 1.2);
+  // (d) autocorrelacion
+  p = panel(3, '(d) Autocorrelación de residuos', `AR(1): ρ = ${fmt(d.ar1[0], 3)}, p = ${fmt(d.ar1[1], 3)} · CD = ${fmt(d.cd[0])}, p = ${fmt(d.cd[1], 3)}`);
+  x = d3.scaleLinear().domain(d3.extent(d.ar.x)).nice().range([0, p.w]); y = d3.scaleLinear().domain(d3.extent(d.ar.y)).nice().range([p.h, 0]);
+  axis(p.g.append('g').attr('transform', `translate(0,${p.h})`), d3.axisBottom(x).ticks(6)); axis(p.g.append('g'), d3.axisLeft(y).ticks(5));
+  p.g.append('line').attr('x1', 0).attr('x2', p.w).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', 'rgba(255,255,255,.18)');
+  p.g.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', p.h).attr('stroke', 'rgba(255,255,255,.18)');
+  const ac = p.g.append('g').selectAll('circle').data(d.ar.x).join('circle').attr('cx', v => x(v)).attr('cy', (v, i) => y(d.ar.y[i])).attr('r', 3.2).attr('fill', P.main).attr('opacity', .8);
+  const xe = x.domain();
+  p.g.append('line').attr('x1', x(xe[0])).attr('x2', x(xe[1])).attr('y1', y(d.ar.rho * xe[0])).attr('y2', y(d.ar.rho * xe[1])).attr('stroke', P.red).attr('stroke-width', 2.4);
+  tl.from(ac.nodes(), { opacity: 0, attr: { r: 0 }, duration: .3, stagger: { each: .006, from: 'random' } }, .7);
+  // bucle: recorre los cuantiles y enciende la barra del histograma correspondiente
+  const st = { i: 0 }, nq = d.qq.x.length;
+  const upd = () => {
+    const i = Math.round(st.i), r = d.qq.y[i];
+    qh.attr('cx', qx(d.qq.x[i])).attr('cy', qy(r));
+    let b = bord.findIndex((v, k) => r >= v && r <= bord[k + 1]); if (b < 0) b = r < bord[0] ? 0 : hbars.length - 1;
+    hbars.forEach((n, k) => n.setAttribute('fill', k === b ? 'rgba(229,176,78,.85)' : 'rgba(120,180,205,.35)'));
+    setRead(rd, `Residuo <b class="tnum">${fmt(r)} pp</b> frente a un cuantil normal de <b class="tnum">${fmt(d.qq.x[i])}</b> · se marca su barra en el histograma`);
+  };
+  const loop = gsap.timeline({ paused: true, repeat: -1, repeatDelay: .8, yoyo: true }).set(qh.node(), { opacity: 1 }).to(st, { i: nq - 1, duration: 14, ease: 'none', onUpdate: upd });
+  setRead(rd, 'Cuatro pruebas visuales de que el modelo principal no tiene problemas graves en sus residuos.');
+  stage(el, tl, loop);
+}
+
+/* ================================================================ HERO: líneas que fluyen */
+function heroLines() {
+  const el = $('#heroLines'), d = D.f2, n = d.fechas.length;
+  const W = window.innerWidth, H = Math.max(window.innerHeight, 640);
+  el.innerHTML = '';
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('preserveAspectRatio', 'none').attr('width', '100%').attr('height', '100%');
+  const x = d3.scaleLinear().domain([0, n - 1]).range([-20, W + 20]);
+  const y = d3.scaleLinear().domain([0, 6]).range([H * .92, H * .18]);
+  const mkL = (k, col, w, op) => {
+    const dd = d3.line().defined(v => v != null).x((v, i) => x(i)).y(v => y(v)).curve(d3.curveCatmullRom)(d[k]);
+    svg.append('path').attr('d', dd).attr('fill', 'none').attr('stroke', col).attr('stroke-width', w).attr('opacity', op);
+    const comet = svg.append('path').attr('d', dd).attr('fill', 'none').attr('stroke', col).attr('stroke-width', w + 1.5).attr('stroke-linecap', 'round').style('filter', `drop-shadow(0 0 10px ${col})`);
+    return comet.node();
+  };
+  const a = mkL('media', '#ffffff', 1.6, .18), b = mkL('tipmn', P.teal, 1.4, .22), c2 = mkL('p75', P.gold, 1, .12);
+  [a, b, c2].forEach((node, k) => {
+    const L = node.getTotalLength(), seg = L * .16;
+    node.style.strokeDasharray = `${seg} ${L}`;
+    node.style.strokeDashoffset = seg;
+    if (!RM) gsap.to(node, { strokeDashoffset: -L, duration: 14 + k * 4, ease: 'none', repeat: -1, delay: k * 2 });
+    else node.style.opacity = 0;
+  });
+}
+
+/* ================================================================ CONSTRUCCIÓN DE SECCIONES */
+const tablas = D.tablas;
+const tab = n => tablas.find(t => t.archivo.startsWith('tabla' + n + '_'));
+
+// Imágenes flotantes del hero
+const ex = T.extra || {};
+const setImg = (id, src) => { const i = $(id); if (i && src) i.src = src; else if (i) i.parentElement.remove(); };
+setImg('#fl1', ex.beamer?.[0]); setImg('#fl2', T.pdf[direct(PRO).find(f => /POSTER U2/.test(f.p))?.p]); setImg('#fl3', ex.articulo?.[0]); setImg('#fl4', figPath(2) && enc(figPath(2)));
+
+// Círculos
+const codeArt = (() => {
+  const src = (D.codigos['codigo/04_analisis.py'] || '').split('\n').slice(338, 364).join('\n');
+  return esc(src).replace(/\b(def|return|for|in|if|else|import|from)\b/g, '<span class="k">$1</span>').replace(/(&quot;.*?&quot;|&#39;.*?&#39;)/g, '<span class="s">$1</span>').replace(/(#.*)$/gm, '<span class="c">$1</span>');
+})();
+const ORBS = [
+  ['#hallazgos', 'Hallazgos', '6 hipótesis', `<img src="${enc(figPath(6) || '')}" alt="" style="object-position:20% 30%">`],
+  ['#figuras', 'Figuras', '9 en movimiento', `<img src="${enc(figPath(2) || '')}" alt="" style="object-position:55% 50%">`],
+  ['#producto', 'Producto', `${under(PRO).length} PDF`, `<img src="${T.pdf[direct(PRO).find(f => /POSTER U2/.test(f.p))?.p] || ''}" alt="" style="object-position:50% 20%">`],
+  ['#desarrollo', 'Desarrollo', `${under(DES).length} ZIP Typst`, `<img src="${ex.beamer?.[3] || ex.beamer?.[1] || ''}" alt="">`],
+  ['#codigo', 'Código', '4 scripts Python', `<div class="art code-art" aria-hidden="true">${codeArt}</div>`],
+  ['#datos', 'Datos', `${under(BASE + '/datos_crudos').length} archivos`, `<img src="${enc(figPath(4) || '')}" alt="" style="object-position:60% 40%">`],
+  ['#sobre', 'Sobre el trabajo', 'Autora y método', `<img src="${ex.beamer?.[0] || ''}" alt="" style="object-position:50% 45%">`]
+];
+$('#orbs').innerHTML = ORBS.map(([h, t, s, img]) => `<a href="${h}" class="orb" style="--s:clamp(100px,10.5vw,140px)"><span class="orb-ring"><span class="orb-in">${img}</span></span><span class="orb-label">${t}</span><span class="orb-sub">${s}</span></a>`).join('');
+
+// KPIs
+const r2 = (tab(5)?.filas.find(f => /R²/.test(f[0])) || [])[3] || '0.762';
+const nCrudos = under(BASE + '/datos_crudos').length;
+const KPIS = [
+  [D.kpi.filas, 0, 'observaciones banco-mes', ''], [D.kpi.bancos, 0, 'bancos de la banca múltiple', ''],
+  [D.kpi.meses, 0, 'meses, de ene-2017 a dic-2025', ''], [nCrudos, 0, 'archivos originales SBS y BCRP', ''],
+  [+r2, 3, 'R² del modelo principal', ''], [D.f2.corr, 2, 'correlación costo – tasa pasiva', ''],
+  [0.74, 2, 'pp de costo por cada punto de TIPMN', '+'], [-14.4, 1, 'pp de ROE por cada punto de costo', '']
+];
+$('#kpis').innerHTML = KPIS.map(([v, dec, l, pre], i) => `<div class="card-d p-6 md:p-7 rv ${i % 2 ? 'rv-r' : 'rv-l'}"><div class="kpi-n tnum ${i >= 6 ? (v < 0 ? 'text-[#EF6F6C]' : 'text-[#2EC4C0]') : 'text-white'}" data-count="${v}" data-dec="${dec}" data-pre="${pre}">${pre}${dec ? v.toFixed(dec) : v.toLocaleString('es-PE').replace(/[,.]/g, ' ')}</div><p class="mt-3 text-[15px] muted-d">${l}</p></div>`).join('');
+
+// Hipótesis
+const hip = tab(10);
+$('#hipos').innerHTML = hip.filas.slice(1).map((f, i) => {
+  const ok = /acepta/i.test(f[7]); const b = parseFloat(f[3]); const p = parseFloat(f[4]);
+  const w = Math.min(100, Math.abs(b) / (Math.abs(b) > 2 ? 16 : 1) * 100);
+  return `<article class="card-d p-6 md:p-8 rv ${i % 2 ? 'rv-r' : 'rv-l'}">
+    <div class="flex items-center justify-between gap-3">
+      <span class="display text-[44px] ${ok ? 'text-[#2EC4C0]' : 'text-white/40'}">${esc(f[0])}</span>
+      <span class="chip ${ok ? 'bg-[#2EC4C0] text-black' : 'bg-white/10 text-white/80'}">${ok ? '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg> Se acepta' : 'No se rechaza H0'}</span>
+    </div>
+    <p class="mt-4 text-[19px] leading-snug font-medium">${esc(f[1])}</p>
+    <div class="mt-6 grid grid-cols-3 gap-3 text-sm">
+      <div><p class="muted-d">Signo esperado</p><p class="text-lg font-semibold mt-1">${esc(f[2])}</p></div>
+      <div><p class="muted-d">Coeficiente</p><p class="text-lg font-semibold mt-1 tnum">${esc(f[3])}</p></div>
+      <div><p class="muted-d">Valor p</p><p class="text-lg font-semibold mt-1 tnum">${esc(f[4])}</p></div>
+    </div>
+    <div class="relative mt-5"><div class="h-[6px] rounded-full bg-white/10 overflow-hidden"><div class="hbar h-full rounded-full ${ok ? 'bg-[#2EC4C0]' : 'bg-white/30'}" style="width:${Math.max(2, Math.min(100, -Math.log10(Math.max(p, 1e-4)) / 4 * 100)).toFixed(0)}%"></div></div>
+      <span class="absolute top-[-5px] h-4 w-[2px] bg-[#E5B04E]" style="left:${(-Math.log10(.05) / 4 * 100).toFixed(1)}%" aria-hidden="true"></span></div>
+    <p class="mt-2 text-xs muted-d">Fuerza de la evidencia (−log₁₀ p); la marca dorada es p = 0.05 · Robustez: ${esc(f[6])} · ${esc(f[5])}</p>
+  </article>`;
+}).join('');
+
+// Figuras
+const f1 = D.f1, f4 = D.f4, f9 = D.f9;
+const yMin = f4.anios[d3.minIndex(f4.prom)], yMax = f4.anios[d3.maxIndex(f4.prom)];
+const FIGS = [
+  { n: 1, eyebrow: 'Composición del fondeo', title: 'Los depósitos sostienen casi todo.', text: `En el sistema, los depósitos pasaron de ${fmt(f1.dep[0], 1)} % a ${fmt(f1.dep.at(-1), 1)} % del fondeo entre ene-2017 y dic-2025. Los adeudados bajaron de ${fmt(f1.ade[0], 1)} % a ${fmt(f1.ade.at(-1), 1)} % y la deuda subordinada de ${fmt(f1.sub[0], 1)} % a ${fmt(f1.sub.at(-1), 1)} %.`, two: [fig1a, fig1b], twoCols: 'lg:grid-cols-[1.35fr_1fr]', legend: [['sq', P.dep, 'Depósitos'], ['sq', P.teal, 'Adeudados'], ['sq', P.gold, 'Deuda subordinada']], note: 'Panel (a): eje vertical desde 70 %.' },
+  { n: 2, eyebrow: 'Costo de fondeo y tasas del BCRP', title: 'El costo sigue a la tasa pasiva.', pin: true, steps: [
+      `Pandemia: el BCRP lleva su tasa a mínimos y el costo de fondeo cae hasta <b>${fmt(D.f2.valle[1])} %</b> en ${ymTxt(D.f2.valle[0])}.`,
+      `Las subidas de 2021-2023 se trasladan con rezago: el costo llega a su máximo de <b>${fmt(D.f2.pico[1])} %</b> en ${ymTxt(D.f2.pico[0])}.`,
+      `Costo de fondeo y TIPMN de 12 meses tienen una correlación de <b>${fmt(D.f2.corr)}</b>: casi se mueven juntos.`],
+    one: fig2, legend: [['', P.main, 'Costo de fondeo promedio'], ['sq', 'rgba(120,180,205,.45)', 'Rango entre bancos (p25–p75)'], ['', P.teal, 'TIPMN 12 meses'], ['', 'rgba(46,196,192,.5)', 'TIPMN mensual'], ['', P.gold, 'TIPMEX 12 meses']] },
+  { n: 3, eyebrow: 'Costo por banco', title: 'Grandes, más baratos.', text: `La mediana del sistema es ${fmt(D.f3.mediana)} %. Los cuatro grandes (BCP, BBVA, Scotiabank e Interbank) se fondean por debajo; Cencosud, Ripley y BCI, muy por encima.`, one: fig3, legend: [['dot', P.main, 'Bancos grandes'], ['dot', P.teal, 'Medianos y pequeños'], ['', P.gold, 'Mediana del banco'], ['', P.red, 'Mediana del sistema']] },
+  { n: 4, eyebrow: 'Mapa de calor banco–año', title: `${yMin}, el año más barato. ${yMax}, el más caro.`, text: `El promedio del sistema bajó a ${fmt(d3.min(f4.prom))} % en ${yMin} y subió a ${fmt(d3.max(f4.prom))} % en ${yMax}. El patrón se repite en casi todos los bancos y sigue el ciclo de tasas del BCRP.`, one: fig4 },
+  { n: 5, eyebrow: 'Matriz de correlaciones', title: 'Tasas arriba, tamaño abajo.', text: 'El costo de fondeo se mueve con las tasas pasivas (0.50 y 0.47) y en contra del tamaño: los bancos con más depósitos y más patrimonio tienden a pagar menos (−0.52 y −0.50).', one: fig5 },
+  { n: 6, eyebrow: 'Regresión parcial · modelo principal', title: 'Tres pendientes que sí importan.', text: 'Con todo lo demás constante, solo los adeudados (β = 0.059***), la TIPMN (0.736***) y la TIPMEX (0.609***) tienen relación significativa con el cambio del costo de fondeo.', one: fig6, legend: [['dot', P.gold, '2018'], ['dot', P.teal, '2021'], ['dot', '#9FC8F0', '2025'], ['', P.red, 'Significativo al 5 %'], ['', P.steel, 'No significativo']] },
+  { n: 7, eyebrow: 'Comparación de modelos', title: 'El resultado aguanta.', text: 'El modelo mensual con efectos fijos, el anual con efectos fijos y el anual en primeras diferencias coinciden en lo esencial: más adeudados y tasas más altas se asocian con un costo de fondeo mayor.', one: fig7, legend: [['dot', P.steel, '(1) Mensual EF, DK12'], ['dot', P.teal, '(2) Anual EF'], ['dot', P.main, '(3) Anual PD']] },
+  { n: 8, eyebrow: 'Costo de fondeo y ROE', title: 'Fondearse caro cuesta rentabilidad.', text: `Un punto más de costo de fondeo se asocia con ${fmt(Math.abs(D.f8.b), 1)} puntos menos de ROE (p = ${fmt(D.f8.p, 3)}). En el panel (b), mientras el costo subía a su máximo en 2023-2024, el ROE mediano de los bancos cayó.`, two: [fig8a, fig8b], twoCols: 'lg:grid-cols-2', legend: [['dot', P.teal, 'Medianos y pequeños'], ['dot', P.main, 'Grandes / costo de fondeo'], ['', P.gold, 'ROE mediano (eje der.)'], ['', P.red, 'Pendiente β']] },
+  { n: 9, eyebrow: 'Diagnóstico de residuos', title: 'Un modelo limpio.', text: `Residuos normales (Jarque-Bera p = ${fmt(f9.jb[1], 3)}), sin heterocedasticidad (Breusch-Pagan p = ${fmt(f9.bp[1], 3)}) y sin autocorrelación (AR(1) p = ${fmt(f9.ar1[1], 3)}; CD de Pesaran p = ${fmt(f9.cd[1], 3)}).`, one: fig9 }
+];
+const figHtml = F => {
+  const dir = F.n % 2 ? 'rv-l' : 'rv-r';
+  const links = `<div class="fig-links flex flex-wrap gap-2 mt-6">${figPath(F.n) ? `<a href="${enc(figPath(F.n))}" target="_blank" rel="noopener">Figura original PNG ${ext}</a>` : ''}${figPdf(F.n) ? `<a href="${enc(figPdf(F.n))}" target="_blank" rel="noopener">PDF ${ext}</a>` : ''}</div>`;
+  const legend = F.legend ? `<div class="legend">${F.legend.map(([k, c, t]) => `<span><i class="${k}" style="background:${c}"></i>${t}</span>`).join('')}</div>` : '';
+  const head = `<p class="eyebrow text-[#2EC4C0] rv ${dir}">Figura ${F.n} · ${F.eyebrow}</p><h3 class="display text-[clamp(40px,5.6vw,80px)] mt-4 rv ${dir} balance">${F.title}</h3>`;
+  if (F.pin) return `<section class="fig-sec py-20 md:py-28" data-fig="${F.n}" aria-label="Figura ${F.n}"><div class="fig-num" style="right:-2vw;top:4%" data-speed="-0.5" aria-hidden="true">0${F.n}</div>
+    <div class="pin-wrap max-w-page mx-auto px-4 md:px-6 grid lg:grid-cols-[.8fr_1.6fr] gap-8 lg:gap-12 items-center">
+      <div>${head}<ol class="mt-8 space-y-5 text-[17px] leading-relaxed">${F.steps.map((s, i) => `<li class="step flex gap-4"><span class="display text-[28px] text-[#E5B04E] leading-none pt-0.5">${i + 1}</span><span>${s}</span></li>`).join('')}</ol>${links}</div>
+      <div class="chart-card" data-speed="0"><div class="chart" data-chart></div>${legend}<div class="readout" data-read aria-live="off"></div></div>
+    </div></section>`;
+  const body = F.two ? `<div class="grid ${F.twoCols} gap-6 md:gap-8"><div><p class="text-sm muted-d mb-2">(a)</p><div class="chart" data-chart></div><div class="readout" data-read></div></div><div><p class="text-sm muted-d mb-2">(b)</p><div class="chart" data-chart></div><div class="readout" data-read></div></div></div>`
+    : `<div class="chart" data-chart></div><div class="readout" data-read></div>`;
+  return `<section class="fig-sec py-20 md:py-28" data-fig="${F.n}" aria-label="Figura ${F.n}"><div class="fig-num" style="${F.n % 2 ? 'right:-2vw' : 'left:-2vw'};top:2%" data-speed="-0.6" aria-hidden="true">0${F.n}</div>
+    <div class="relative max-w-page mx-auto px-4 md:px-6">
+      <div class="grid md:grid-cols-[1fr_1fr] gap-6 md:gap-12 items-end">
+        <div>${head}</div>
+        <div><p class="text-[17px] leading-relaxed muted-d rv ${F.n % 2 ? 'rv-r' : 'rv-l'}">${F.text}</p>${F.note ? `<p class="text-sm muted-d mt-2 rv">${F.note}</p>` : ''}<div class="rv ${F.n % 2 ? 'rv-r' : 'rv-l'}">${links}</div></div>
+      </div>
+      <div class="chart-card mt-14" data-speed="0.5">${body}${legend}</div>
+    </div></section>`;
+};
+$('#figList').innerHTML = FIGS.map(figHtml).join('');
+
+function renderFig(F) {
+  const sec = $(`[data-fig="${F.n}"]`); const charts = $$('[data-chart]', sec), reads = $$('[data-read]', sec);
+  if (F.ctx) F.ctx.revert();
+  const run = () => { if (F.two) F.two.forEach((fn, i) => fn(charts[i], reads[i])); else F.one(charts[0], reads[0], sec); };
+  F.ctx = HAS_GSAP ? gsap.context(run, sec) : (run(), null);
+  F.w = charts[0].clientWidth;
+}
+function renderCharts() { FIGS.forEach(renderFig); }
+// Redibuja una figura si su contenedor cambia de ancho (carga de estilos, giro del celular, ventana)
+let refreshT;
+const ro = window.ResizeObserver ? new ResizeObserver(entries => entries.forEach(e => {
+  const F = e.target.__fig, w = e.contentRect.width;
+  if (!F || Math.abs(w - (F.w || 0)) < 24) return;
+  clearTimeout(F.t);
+  F.t = setTimeout(() => { renderFig(F); clearTimeout(refreshT); refreshT = setTimeout(() => { if (HAS_GSAP) { ScrollTrigger.sort(); ScrollTrigger.refresh(); } }, 120); }, 160);
+})) : null;
+
+// Tablas
+const TNAMES = { 1: 'Estadísticos descriptivos del panel banco-mes', 2: 'Estructura del fondeo, costo y ROE por banco', 3: 'Construcción de los paneles', 4: 'Pruebas para elegir el estimador', 5: 'Tres estimaciones del costo de fondeo', 6: 'Pruebas econométricas de los tres modelos', 7: 'Variantes del modelo principal (robustez)', 8: 'Efecto de 1 D. E. y betas estandarizados', 9: 'Costo de fondeo y ROE', 10: 'Decisión sobre H1 a H6' };
+$('#tblTabs').innerHTML = tablas.map((t, i) => `<button class="tab" role="tab" aria-selected="${i ? 'false' : 'true'}" data-t="${i}">Tabla ${i + 1}</button>`).join('');
+const isNum = s => /^[\s(]*[-−+]?\d[\d.,\s]*\)?(\*{0,3})$/.test(s);
+function showTable(i) {
+  const t = tablas[i], [h, ...rows] = t.filas, base = SAL + '/' + t.archivo;
+  $$('#tblTabs .tab').forEach((b, k) => b.setAttribute('aria-selected', k === i ? 'true' : 'false'));
+  $('#tblTitle').textContent = `Tabla ${i + 1}. ${TNAMES[i + 1] || t.archivo}`;
+  $('#tblLinks').innerHTML = `<a class="btn btn-line-l !min-h-[40px] !text-[13px]" href="${enc(base + '.csv')}" target="_blank" rel="noopener">CSV</a><a class="btn btn-line-l !min-h-[40px] !text-[13px]" href="${enc(base + '.tex')}" target="_blank" rel="noopener">LaTeX</a>`;
+  $('#tblBox').innerHTML = `<table class="tbl"><thead><tr>${h.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, k) => k === 0 ? `<th scope="row" class="!bg-transparent !text-ink !font-semibold !static">${esc(c)}</th>` : `<td class="${isNum(c) ? 'n' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  if (!RM) gsap.from($$('#tblBox tbody tr'), { opacity: 0, y: 10, duration: .4, stagger: .03, ease: 'power2.out' });
+}
+$('#tblTabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) showTable(+b.dataset.t); });
+showTable(9);
+$('#figOriginals').innerHTML = d3.range(1, 10).map(n => figPath(n) ? `<a class="pcard wide rv rv-up" href="${enc(figPath(n))}" target="_blank" rel="noopener"><div class="thumb"><img loading="lazy" src="${enc(figPath(n))}" alt="Figura ${n} original" style="object-fit:contain;background:#fff"></div><div class="p-4"><p class="text-xs muted-l">Figura ${n}</p><p class="font-semibold mt-1">${esc(FIGS[n - 1].eyebrow)}</p></div></a>` : '').join('');
+
+// Producto
+const pMain = direct(PRO).filter(f => f.p.endsWith('.pdf'));
+const pick = re => pMain.find(f => re.test(f.parts.at(-1)));
+const art = pick(/ARTICULO/), bea = pick(/BEAMER/), pos = pick(/POSTER/);
+const featured = [
+  [art, 'Artículo final', `${T.paginas?.articulo || ''} páginas · el informe completo`, (ex.articulo || []).slice(0, 6), 'Leer artículo'],
+  [bea, 'Presentación (beamer)', `${T.paginas?.beamer || ''} diapositivas para la exposición`, ex.beamer || [], 'Ver diapositivas'],
+  [pos, 'Póster de la Unidad II', 'El trabajo en una sola página', [thumb(pos?.p)], 'Ver póster']
+];
+$('#proMain').innerHTML = featured.map(([f, t, s, imgs, cta], i) => f ? `<article class="rv ${['rv-l', 'rv-up', 'rv-r'][i]}">
+  <a href="${enc(f.p)}" target="_blank" rel="noopener" class="block group">
+    <div class="shot ${imgs.length > 1 ? 'slides' : 'kb'} rounded-[4px]" style="aspect-ratio:${i === 2 ? '4/5' : '4/3'}">${imgs.map((src, k) => `<img src="${src}" alt="${k ? '' : esc(t)}" class="${k ? '' : 'on'}" loading="lazy" style="${i === 0 ? 'object-position:top;' : ''}${i === 1 ? 'object-fit:contain;background:#fff;' : ''}${i === 2 ? 'object-position:50% 0;' : ''}">`).join('')}
+      <span class="tag">${esc(kb(f.s))} · PDF</span></div>
+    <h4 class="mt-5 text-[19px] font-bold">${esc(t)}</h4><p class="muted-d mt-1">${esc(s)}</p>
+    <span class="link-cta mt-4 text-white">${cta} ${arrow}</span>
+  </a></article>` : '').join('');
+// Colecciones
+const sub = re => under(PRO).filter(f => re.test(f.parts[f.parts.length - 2])).sort((a, b) => num(a.parts.at(-1)) - num(b.parts.at(-1)));
+const COLS = [['Pósters', sub(/POSTERS/)], ['Traducciones', sub(/TRADUCCI/)], ['Revisiones', sub(/REVISI/)]];
+$('#proTabs').innerHTML = COLS.map(([t, l], i) => `<button class="tab tab-d" role="tab" aria-selected="${i ? 'false' : 'true'}" data-c="${i}">${t} (${l.length})</button>`).join('');
+function showCol(i) {
+  $$('#proTabs .tab').forEach((b, k) => b.setAttribute('aria-selected', k === i ? 'true' : 'false'));
+  const [name, list] = COLS[i];
+  $('#proGrid').innerHTML = list.map(f => { const n = num(f.parts.at(-1)); const tt = i === 0 ? (T.titulos[f.p] || '') : (i === 1 ? 'Traducción del artículo ' + n : 'Artículo de revisión ' + n);
+    return `<a class="pcard" href="${enc(f.p)}" target="_blank" rel="noopener"><div class="thumb"><img loading="lazy" src="${thumb(f.p)}" alt=""></div><div class="p-3 md:p-4 text-ink"><p class="text-[11px] font-bold tracking-wider uppercase text-turquesa">${name.slice(0, -1)} ${n}</p><p class="text-[14px] leading-snug font-semibold mt-1 line-clamp-3">${esc(tt)}</p></div></a>`; }).join('');
+  if (!RM) gsap.from($$('#proGrid .pcard'), { opacity: 0, y: 30, duration: .6, stagger: .035, ease: 'power3.out' });
+}
+$('#proTabs').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) showCol(+b.dataset.c); });
+showCol(0);
+
+// Desarrollo
+const dMain = direct(DES).filter(f => f.p.endsWith('.zip'));
+const tree = list => { const L = list || []; return `<ul class="mt-4 space-y-1.5 text-[13.5px] font-mono">${L.slice(0, 14).map(n => `<li class="flex gap-2 items-start"><span class="text-turquesa">${/\.typ$/.test(n) ? '◆' : /\.(png|svg|pdf)$/.test(n) ? '▣' : '·'}</span><span class="break-all">${esc(n)}</span></li>`).join('')}${L.length > 14 ? `<li class="muted-l">… y ${L.length - 14} archivos más</li>` : ''}</ul>`; };
+$('#desMain').innerHTML = dMain.map((f, i) => { const nm = f.parts.at(-1).replace(/^ROMERO RAMON MIRIAN ANGELA /, '').replace('.zip', ''); const pre = /BEAMER/.test(nm) ? ex.beamer?.[2] : /POSTER/.test(nm) ? thumb(pos?.p) : ex.articulo?.[1];
+  return `<article class="card-l overflow-hidden flex flex-col rv ${['rv-l', 'rv-up', 'rv-r'][i % 3]}"><div class="shot kb" style="aspect-ratio:16/9">${pre ? `<img src="${pre}" alt="" loading="lazy" style="object-position:top">` : ''}</div>
+  <div class="p-6 flex flex-col flex-1"><p class="eyebrow text-turquesa">ZIP · ${kb(f.s)}</p><h4 class="text-xl font-bold mt-2">${esc(nm)}</h4>${tree(D.zips[f.p])}
+  <a class="btn btn-line-l mt-auto self-start" style="margin-top:max(24px,auto)" href="${enc(f.p)}">Descargar ZIP ${arrow}</a></div></article>`; }).join('');
+const posterTitle = n => { const p = COLS[0][1].find(f => num(f.parts.at(-1)) === n); return p ? T.titulos[p.p] || '' : ''; };
+const tpls = under(DES).filter(f => /TEMPLETE/.test(f.p)).sort((a, b) => num(a.parts.at(-1).replace(/ UNIDAD.*/, '')) - num(b.parts.at(-1).replace(/ UNIDAD.*/, '')));
+$('#desTpl').innerHTML = tpls.map(f => { const n = +(f.parts.at(-1).match(/POSTER (\d+)/) || [])[1]; const typ = (D.zips[f.p] || []).find(x => /poster_.*\.typ$/.test(x)) || 'main.typ';
+  return `<a class="card-l p-5 block hover:border-black transition-colors" href="${enc(f.p)}"><div class="flex items-center justify-between"><span class="display text-[34px]">P${n}</span><span class="chip bg-paper text-ink">${kb(f.s)}</span></div><p class="text-[14px] font-semibold leading-snug mt-2 line-clamp-2">${esc(posterTitle(n))}</p><p class="text-xs font-mono muted-l mt-3 break-all">${esc(typ.split('/').pop())}</p></a>`; }).join('');
+
+// Código
+const PIPE = [
+  ['01_extraccion_api.py', 'Vía 1 · API BCRPData', 'Descarga la TIPMN y la TIPMEX y verifica que lleguen todos los meses.', '2 CSV originales'],
+  ['02_scraping_web.py', 'Vía 2 · Scraping SBS', 'Revisa robots.txt, lee las páginas de la SBS y baja los Excel mensuales con pausa entre consultas.', `${under(BASE + '/datos_crudos').filter(f => /sbs_/.test(f.p)).length} Excel originales`],
+  ['03_limpieza_datos.py', 'Limpieza', 'Homologa bancos, calcula el costo de fondeo, registra incidencias y arma las 12 variables del modelo.', 'Base oficial de 25 columnas'],
+  ['04_analisis.py', 'Análisis', 'Arma los paneles, aplica las pruebas de selección y diagnóstico y estima los modelos.', '10 tablas y 9 figuras']
+];
+$('#pipe').insertAdjacentHTML('beforeend', PIPE.map(([f, t, d, o], i) => `<div class="relative pb-10 rv rv-l"><span class="absolute -left-16 top-0 w-14 h-14 rounded-full bg-black border-2 border-[#2EC4C0] flex items-center justify-center display text-[24px] text-[#2EC4C0]">0${i + 1}</span>
+  <p class="eyebrow text-[#E5B04E]">${t}</p><h3 class="font-mono text-[17px] mt-2 text-white">${f}</h3><p class="muted-d mt-2 leading-relaxed">${d}</p><p class="mt-3 text-sm"><span class="chip bg-white/10 text-white">Salida: ${o}</span></p></div>`).join(''));
+const CODES = Object.keys(D.codigos);
+$('#codeTabs').innerHTML = CODES.map((k, i) => `<button class="tab tab-d !text-[13px] !px-3 font-mono" role="tab" aria-selected="${i === 3 ? 'true' : 'false'}" data-k="${i}">${esc(k.replace('codigo/', ''))}</button>`).join('');
+function showCode(i) {
+  const k = CODES[i], src = D.codigos[k], v = $('#codeView');
+  $$('#codeTabs .tab').forEach((b, j) => b.setAttribute('aria-selected', j === i ? 'true' : 'false'));
+  v.className = k.endsWith('.py') ? 'language-python' : 'language-plaintext'; v.removeAttribute('data-highlighted'); v.textContent = src;
+  if (window.hljs) try { hljs.highlightElement(v); } catch (e) {}
+  $('#codeMeta').textContent = `${src.split('\n').length.toLocaleString('es-PE').replace(/[,.]/g, ' ')} líneas · ${kb(new Blob([src]).size)}`;
+  $('#codeOpen').innerHTML = `<a href="${enc(BASE + '/' + k)}" target="_blank" rel="noopener">Abrir archivo ${ext}</a>`;
+  $('#codeView').parentElement.parentElement.scrollTop = 0;
+}
+$('#codeTabs').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) showCode(+b.dataset.k); });
+$('#codeCopy').addEventListener('click', async () => { const a = $('#codeCopy'); try { await navigator.clipboard.writeText($('#codeView').textContent); a.textContent = 'Copiado'; } catch (e) { a.textContent = 'No se pudo copiar'; } setTimeout(() => a.textContent = 'Copiar', 1600); });
+showCode(3);
+
+// Datos
+const crudos = under(BASE + '/datos_crudos');
+$('#datKpi').innerHTML = [[D.kpi.filas.toLocaleString('es-PE').replace(/[,.]/g, ' '), 'filas banco-mes en la base oficial'], ['25', 'columnas: 13 originales y 12 calculadas'], [String(D.kpi.bancos), 'bancos'], [String(D.kpi.meses), 'meses']]
+  .map(([v, l], i) => `<div class="card-l p-6 rv ${i % 2 ? 'rv-r' : 'rv-l'}"><div class="kpi-n text-marino tnum" style="font-size:clamp(44px,5vw,68px)">${v}</div><p class="muted-l mt-2">${l}</p></div>`).join('');
+const BCRP = { PN07816NM: 'TIPMN · tasa pasiva promedio en moneda nacional', PN07836NM: 'TIPMEX · tasa pasiva promedio en moneda extranjera' };
+$('#datBcrp').innerHTML = crudos.filter(f => /bcrp_/.test(f.p)).map(f => { const code = (f.p.match(/PN\d+NM/) || [''])[0];
+  return `<a class="card-l p-6 flex items-center gap-5 hover:border-black transition-colors rv rv-up" href="${enc(f.p)}" target="_blank" rel="noopener"><span class="ext bg-turquesa">CSV</span><span class="min-w-0"><span class="block font-mono font-bold">${code}</span><span class="block muted-l text-[15px]">${BCRP[code] || ''}</span><span class="block text-xs muted-l mt-1">ene-2017 a dic-2025 · ${kb(f.s)}</span></span></a>`; }).join('');
+const SBSN = { 'B-2201': 'Balance general y estado de resultados', 'B-2310': 'Adeudos y obligaciones financieras', 'B-2342': 'Estructura del pasivo', 'B-2370': 'Estructura del patrimonio efectivo', 'B-2390': 'Estructura de gastos financieros', 'B-2401': 'Indicadores financieros (ROE, entre otros)', 'B-2402': 'Requerimiento de patrimonio y ratio de capital' };
+const sbs = d3.group(crudos.filter(f => /sbs_original_B-\d+/.test(f.p)), f => f.p.match(/B-\d{4}/)[0]);
+$('#datSbs').innerHTML = [...sbs.keys()].sort().map(code => { const L = sbs.get(code), sz = d3.sum(L, f => f.s);
+  return `<div class="card-l rv rv-up"><button class="w-full text-left p-5 md:p-6 flex items-center gap-5" aria-expanded="false" data-sbs="${code}"><span class="ext bg-marino">XLS</span>
+    <span class="flex-1 min-w-0"><span class="block font-mono font-bold">${code}</span><span class="block muted-l text-[15px]">${SBSN[code] || ''}</span></span>
+    <span class="hidden sm:block text-right text-sm muted-l tnum">${L.length} archivos<br>${kb(sz)}</span>
+    <svg class="chev transition-transform" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="sbs-body hidden px-5 md:px-6 pb-6 overflow-x-auto"></div></div>`; }).join('');
+$('#datSbs').addEventListener('click', e => {
+  const b = e.target.closest('[data-sbs]'); if (!b) return;
+  const body = b.nextElementSibling, open = b.getAttribute('aria-expanded') === 'true';
+  b.setAttribute('aria-expanded', String(!open)); b.querySelector('.chev').style.transform = open ? '' : 'rotate(180deg)';
+  if (open) { body.classList.add('hidden'); return; }
+  if (!body.dataset.done) {
+    const L = sbs.get(b.dataset.sbs), by = d3.group(L, f => f.p.match(/_(\d{4})(\d{2})_/)[1]), used = new Set();
+    const grid = `<div class="mgrid min-w-[560px]"><span></span>${MES.map(m => `<span class="text-center muted-l font-semibold">${m}</span>`).join('')}${[...by.keys()].sort().map(yy => `<span class="yr">${yy}</span>${d3.range(1, 13).map(mm => { const f = by.get(yy).find(f => f.p.match(/_(\d{4})(\d{2})_/)[2] == String(mm).padStart(2, '0') && !/_demo\./.test(f.p)); if (f) used.add(f.p); return f ? `<a href="${enc(f.p)}" title="${esc(f.parts.at(-1))}" aria-label="${b.dataset.sbs} ${MES[mm - 1]} ${yy}">${MES[mm - 1]}</a>` : '<span></span>'; }).join('')}`).join('')}</div>`;
+    const rest = L.filter(f => !used.has(f.p));
+    body.innerHTML = grid + (rest.length ? `<p class="text-sm muted-l mt-4">Otros archivos: ${rest.map(f => `<a class="underline font-mono" href="${enc(f.p)}">${esc(f.parts.at(-1))}</a>`).join(', ')}</p>` : '');
+    body.dataset.done = 1;
+  }
+  body.classList.remove('hidden');
+  if (!RM) gsap.from(body.querySelectorAll('.mgrid > *'), { opacity: 0, y: 6, duration: .25, stagger: .002 });
+});
+const PROCD = { datos_procesados: 'Base oficial lista para el análisis', base_maestra: 'Base maestra completa que arma el 03', auditoria_cuentas: 'Auditoría de las cuentas usadas', cobertura_bancaria: 'Cobertura de meses por banco', diagnostico_cabeceras: 'Diagnóstico de cabeceras de los Excel', embudo_observaciones: 'Embudo: cuántas observaciones quedan en cada paso', incidencias_limpieza: 'Incidencias registradas en la limpieza', inventario_crudos: 'Inventario de los archivos crudos', modelo_sensibilidad_sin_atipicos: 'Base para el análisis sin atípicos', panel_analisis_winsorizado: 'Panel winsorizado', resumen_winsorizacion: 'Resumen de la winsorización', revision_atipicos: 'Revisión de valores atípicos', atipicos_residuales: 'Atípicos de los residuos', VISTA_PANEL_BANCARIO: 'Vista del panel en Excel' };
+const extCol = e => ({ csv: 'bg-turquesa', xlsx: 'bg-[#1d6f42]', xls: 'bg-[#1d6f42]', md: 'bg-acero', txt: 'bg-acero', pdf: 'bg-rojo', py: 'bg-marino' }[e] || 'bg-acero');
+const fileRow = f => { const nm = f.parts.at(-1), e = nm.startsWith('.') ? nm.split('.')[1].slice(0, 3) : nm.split('.').pop().toLowerCase().slice(0, 4), key = nm.replace(/_2024200523C\.\w+$/, '').replace(/\.\w+$/, '');
+  return `<a class="row-file" href="${enc(f.p)}" target="_blank" rel="noopener"><span class="ext ${extCol(e)}">${e.toUpperCase()}</span><span class="min-w-0 flex-1"><span class="nm block font-semibold text-[15px] break-all">${esc(nm)}</span><span class="block text-sm muted-l">${esc(PROCD[key] || '')}</span></span><span class="text-sm muted-l tnum whitespace-nowrap">${kb(f.s)}</span></a>`; };
+$('#datProc').innerHTML = under(BASE + '/datos_procesados').sort((a, b) => (b.parts.at(-1).startsWith('datos_procesados')) - (a.parts.at(-1).startsWith('datos_procesados'))).map(fileRow).join('');
+const DOCN = { 'README.md': 'Cómo replicar todo el proyecto', 'diccionario_variables.md': 'Definición de cada columna', 'incidencias_fuente.md': 'Problemas encontrados en la fuente', 'log_ejecucion.txt': 'Fecha, hora, URL y código HTTP de cada descarga', 'requirements.txt': 'Librerías y versiones', '.env.example': 'Plantilla de configuración (sin claves)', '.gitignore': 'Archivos que Git no sube al repositorio' };
+$('#datDocs').innerHTML = direct(BASE).map(f => fileRow(f).replace('<span class="block text-sm muted-l"></span>', `<span class="block text-sm muted-l">${esc(DOCN[f.parts.at(-1)] || '')}</span>`)).join('');
+
+/* ================================================================ ANIMACIONES GLOBALES */
+function animate() {
+  // Barra de progreso + sección activa
+  gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+  $$('.nav a.lnk').forEach(a => { const s = $(a.getAttribute('href')); if (s) ScrollTrigger.create({ trigger: s, start: 'top 55%', end: 'bottom 55%', onToggle: st => a.classList.toggle('on', st.isActive) }); });
+  // Hero: entrada con fundido y desenfoque
+  gsap.timeline({ delay: .15 })
+    .fromTo('.hero h1 .w > span', { yPercent: 105, opacity: 0, filter: 'blur(10px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 1.5, ease: 'expo.out', stagger: .09 })
+    .fromTo('.hero .fade', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: .12 }, .5)
+    .from('.floater', { opacity: 0, scale: .85, duration: 1.4, ease: 'expo.out', stagger: .12 }, .3);
+  $$('[data-float]').forEach((f, i) => gsap.to(f, { y: '+=14', rotation: i % 2 ? 1.5 : -1.5, duration: 4 + i, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+  gsap.to('.hero .relative.z-10', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  // Parallax: cada capa se mueve a su propia velocidad
+  $$('[data-speed]').forEach(el => { const s = parseFloat(el.dataset.speed); if (!s) return;
+    gsap.fromTo(el, { y: () => s * 60 }, { y: () => -s * 60, ease: 'none', scrollTrigger: { trigger: el.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } }); });
+  // Textos que entran desde los costados
+  const rv = (sel, from) => ScrollTrigger.batch(sel, { start: 'top 88%', once: true, onEnter: b => gsap.fromTo(b, from, { x: 0, y: 0, opacity: 1, duration: 1.1, ease: 'power3.out', stagger: .08, overwrite: true }) });
+  gsap.set('.rv-l', { x: -70, opacity: 0 }); gsap.set('.rv-r', { x: 70, opacity: 0 }); gsap.set('.rv-up, .rv:not(.rv-l):not(.rv-r)', { y: 40, opacity: 0 });
+  rv('.rv-l', { x: -70, opacity: 0 }); rv('.rv-r', { x: 70, opacity: 0 }); rv('.rv-up, .rv:not(.rv-l):not(.rv-r)', { y: 40, opacity: 0 });
+  // Frase principal: se ilumina palabra por palabra con el scroll
+  gsap.fromTo('.sw', { opacity: .14 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '#hall-t', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+  // Contadores
+  $$('[data-count]').forEach(el => { const v = +el.dataset.count, dec = +el.dataset.dec, pre = el.dataset.pre, o = { v: 0 };
+    ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => gsap.to(o, { v, duration: 2, ease: 'power2.out', onUpdate: () => el.textContent = pre + (dec ? o.v.toFixed(dec) : Math.round(o.v).toLocaleString('es-PE').replace(/[,.]/g, ' ')) }) }); });
+  // Barras de evidencia en las hipótesis
+  $$('.hbar').forEach(b => gsap.from(b, { width: 0, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 92%' } }));
+  // Círculos: anillo que gira + imagen con zoom lento tipo video
+  gsap.from('.orb', { y: 50, opacity: 0, scale: .9, duration: 1, ease: 'back.out(1.5)', stagger: .08, scrollTrigger: { trigger: '#orbs', start: 'top 85%' } });
+  $$('.orb-ring').forEach((r, i) => gsap.to(r, { '--a': '360deg', duration: 9 + i, ease: 'none', repeat: -1 }));
+  $$('.orb-in img, .orb-in .art').forEach((im, i) => gsap.to(im, { scale: 1.22, xPercent: i % 2 ? 4 : -4, duration: 7 + i % 3, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+  // Producto: Ken Burns lento en imágenes únicas
+  $$('.kb img').forEach((im, i) => gsap.fromTo(im, { scale: 1.02 }, { scale: 1.14, yPercent: i % 2 ? -6 : 4, duration: 12, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+  // Código: la línea del proceso se dibuja con el scroll
+  gsap.from('.pipe-line', { scaleY: 0, ease: 'none', scrollTrigger: { trigger: '#pipe', start: 'top 75%', end: 'bottom 60%', scrub: true } });
+}
+// Carruseles automáticos (artículo y beamer) como video lento
+function slideshows() {
+  $$('.slides').forEach((s, k) => { const im = $$('img', s); if (im.length < 2 || RM) return; let i = 0;
+    setInterval(() => { if (document.hidden) return; im[i].classList.remove('on'); i = (i + 1) % im.length; im[i].classList.add('on'); }, 3200 + k * 600); });
+}
+// Registrar la propiedad --a para animar el anillo cónico
+try { CSS.registerProperty({ name: '--a', syntax: '<angle>', inherits: false, initialValue: '0deg' }); } catch (e) {}
+
+/* ================================================================ MENÚ MÓVIL */
+const menu = $('#menu'), mb = $('#menuBtn');
+const closeMenu = () => { menu.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; mb.focus(); };
+mb.addEventListener('click', () => { menu.classList.add('open'); mb.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; $('#menuClose').focus();
+  if (!RM) gsap.from('#menu nav a', { x: -40, opacity: 0, duration: .5, stagger: .05, ease: 'power3.out' }); });
+$('#menuClose').addEventListener('click', closeMenu);
+$$('#menu a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu(); });
+
+/* ================================================================ ENLACES INTERNOS (scroll suave sin romper ScrollTrigger) */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute('href'); const t = id.length > 1 && document.querySelector(id); if (!t) return;
+  e.preventDefault();
+  window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 52, behavior: RM ? 'auto' : 'smooth' });
+  history.pushState(null, '', id);
+  t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
+});
+
+/* ================================================================ ARRANQUE */
+heroLines();
+renderCharts();
+if (ro) FIGS.forEach(F => { const el = $(`[data-fig="${F.n}"] [data-chart]`); el.__fig = F; ro.observe(el); });
+if (!RM) animate(); else $$('.sw').forEach(s => s.style.opacity = 1);
+slideshows();
+window.addEventListener('load', () => HAS_GSAP && ScrollTrigger.refresh());
+let lastW = window.innerWidth, rt;
+window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) < 80) return; lastW = window.innerWidth; heroLines(); if (!ro) renderCharts(); HAS_GSAP && ScrollTrigger.refresh(); }, 300); });
+})();
+</script>
+</body>
+</html>
