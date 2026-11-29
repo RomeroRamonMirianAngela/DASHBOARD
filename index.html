@@ -427,8 +427,8 @@
 <noscript><div style="position:fixed;bottom:16px;left:16px;right:16px;background:#fff;color:#000;padding:14px;border-radius:12px;z-index:99">Activa JavaScript para ver las figuras animadas.</div></noscript>
 
 <!-- Datos generados desde la carpeta del trabajo -->
-<script src="assets/data.js?v=2"></script>
-<script src="assets/thumbs.js?v=2"></script>
+<script src="assets/data.js?v=3"></script>
+<script src="assets/thumbs.js?v=3"></script>
 <!-- GSAP + ScrollTrigger + D3 + highlight.js vía CDN, con copia local de respaldo -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>window.gsap || document.write('<script src="assets/vendor/gsap.min.js"><\/script>')</script>
@@ -1187,7 +1187,7 @@ $('#desMain').innerHTML = dMain.map((f, i) => { const nm = f.parts.at(-1).replac
   <div class="p-6 flex flex-col flex-1"><p class="eyebrow text-turquesa">ZIP · ${kb(f.s)}</p><h4 class="text-xl font-bold mt-2">${esc(nm)}</h4>${tree(D.zips[f.p])}
   <a class="btn btn-line-l mt-auto self-start" style="margin-top:max(24px,auto)" href="${enc(f.p)}">Descargar ZIP ${arrow}</a></div></article>`; }).join('');
 const posterTitle = n => { const p = COLS[0][1].find(f => num(f.parts.at(-1)) === n); return p ? T.titulos[p.p] || '' : ''; };
-const tpls = under(DES).filter(f => /TEMPLETE/.test(f.p)).sort((a, b) => num(a.parts.at(-1).replace(/ UNIDAD.*/, '')) - num(b.parts.at(-1).replace(/ UNIDAD.*/, '')));
+const tpls = under(DES).filter(f => /TEMPLETE/.test(f.parts[f.parts.length - 2] || '')).sort((a, b) => num(a.parts.at(-1).replace(/ UNIDAD.*/, '')) - num(b.parts.at(-1).replace(/ UNIDAD.*/, '')));
 $('#desTpl').innerHTML = tpls.map(f => { const n = +(f.parts.at(-1).match(/POSTER (\d+)/) || [])[1]; const typ = (D.zips[f.p] || []).find(x => /poster_.*\.typ$/.test(x)) || 'main.typ';
   return `<a class="card-l p-5 block hover:border-black transition-colors" href="${enc(f.p)}"><div class="flex items-center justify-between"><span class="display text-[34px]">P${n}</span><span class="chip bg-paper text-ink">${kb(f.s)}</span></div><p class="text-[14px] font-semibold leading-snug mt-2 line-clamp-2">${esc(posterTitle(n))}</p><p class="text-xs font-mono muted-l mt-3 break-all">${esc(typ.split('/').pop())}</p></a>`; }).join('');
 

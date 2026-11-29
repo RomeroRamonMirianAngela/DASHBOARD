@@ -28,7 +28,7 @@ titulos = {}
 pdfs = [p for p in sorted(UNIDAD.rglob("*.pdf")) if not ({"salidas", ".venv", ".git"} & set(p.parts))]
 for i, pdf in enumerate(pdfs):
     rel = pdf.relative_to(RAIZ).as_posix()
-    ancho = 900 if ("ARTICULO FINAL" in pdf.name or "BEAMER" in pdf.name or pdf.name.endswith("POSTER U2.pdf")) else 420
+    ancho = 900 if (pdf.parent.name.startswith("PRODUCTO") and pdf.suffix == ".pdf") else 420
     mapa[rel] = render(pdf, 0, f"t{i:03d}", ancho)
     with fitz.open(pdf) as doc:
         bloques = doc[0].get_text("dict")["blocks"]
@@ -39,8 +39,8 @@ for i, pdf in enumerate(pdfs):
         titulos[rel] = " ".join(t for sz, t in spans if sz >= mayor - 0.6)[:220]
 
 # Diapositivas extra del beamer y paginas del articulo para el hero/carrusel
-beamer = next(UNIDAD.rglob("*BEAMER U2.pdf"))
-articulo = next(UNIDAD.rglob("*ARTICULO FINAL U2*.pdf"))
+beamer = next(p for p in UNIDAD.glob("PRODUCTO*/*.pdf") if "BEAMER" in p.name)
+articulo = next(p for p in UNIDAD.glob("PRODUCTO*/*.pdf") if "ARTICULO" in p.name)
 extra = {"beamer": [], "articulo": []}
 with fitz.open(beamer) as d:
     nb = d.page_count
